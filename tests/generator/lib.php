@@ -17,11 +17,11 @@
 /**
  * Data generator.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class tool_le_block_sorteur_generator extends component_generator_base {
+class tool_le_block_busteur_generator extends component_generator_base {
     /**
      * Create a Text block on a page, with its settings and files, as the Text block's form would.
      *

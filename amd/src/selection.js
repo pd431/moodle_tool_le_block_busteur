@@ -24,7 +24,7 @@
  *   Shift+Up/Down extend the selection, Esc clears it.
  * - The header checkbox selects the page, then offers every row matching the filter.
  *
- * @module     tool_le_block_sorteur/selection
+ * @module     tool_le_block_busteur/selection
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -78,12 +78,12 @@ export const init = (formSelector, total) => {
             allMatching.value = '0';
         }
         if (allMatching.value === '1') {
-            count.textContent = await getString('selectedallmatching', 'tool_le_block_sorteur', total);
+            count.textContent = await getString('selectedallmatching', 'tool_le_block_busteur', total);
         } else if (selected.length === 0) {
-            count.textContent = await getString('selectednone', 'tool_le_block_sorteur');
+            count.textContent = await getString('selectednone', 'tool_le_block_busteur');
         } else {
             const sum = (key) => selected.reduce((n, box) => n + Number(box.closest('tr').dataset[key] || 0), 0);
-            count.textContent = await getString('selectedsome', 'tool_le_block_sorteur',
+            count.textContent = await getString('selectedsome', 'tool_le_block_busteur',
                 {rows: selected.length, copies: sum('copies'), courses: sum('courses')});
         }
     };
@@ -94,7 +94,7 @@ export const init = (formSelector, total) => {
             const preview = toggle.parentElement.querySelector('[data-region="preview"]');
             const collapsed = preview.classList.toggle('is-collapsed');
             toggle.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
-            getString(collapsed ? 'showmore' : 'showless', 'tool_le_block_sorteur').then((s) => {
+            getString(collapsed ? 'showmore' : 'showless', 'tool_le_block_busteur').then((s) => {
                 toggle.textContent = s;
                 return s;
             }).catch(() => null);

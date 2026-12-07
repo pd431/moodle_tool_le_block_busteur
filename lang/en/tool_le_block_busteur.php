@@ -17,7 +17,7 @@
 /**
  * English strings.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -52,14 +52,14 @@ $string['event_block_edited'] = 'Block edited from the block list';
 $string['event_block_restored'] = 'Block restored from the block list';
 $string['filter'] = 'Filter';
 $string['lastbuilt'] = 'List built at {$a}.';
-$string['le_block_sorteur:manage'] = 'See the block list, and edit or delete blocks across the site';
+$string['le_block_busteur:manage'] = 'See the block list, and edit or delete blocks across the site';
 $string['neverbuilt'] = 'The list has not been built yet. Press Rebuild now, then wait for cron.';
 $string['nochanges'] = 'No changes yet.';
 $string['norows'] = 'No blocks found.';
 $string['nosettings'] = 'No settings';
 $string['notincourse'] = 'Not in a course';
 $string['nothingselected'] = 'Nothing selected.';
-$string['pluginname'] = 'Block sorteur';
+$string['pluginname'] = 'Block busteur';
 $string['privacy:metadata:chg'] = 'Edits and deletes made from the block list, so they can be followed and undone for 30 days.';
 $string['privacy:metadata:chg:timecreated'] = 'When the change was made.';
 $string['privacy:metadata:chg:userid'] = 'The user who made the change.';

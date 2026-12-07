@@ -1,4 +1,4 @@
-@tool @tool_le_block_sorteur
+@tool @tool_le_block_busteur
 Feature: Edit every copy of a Text block at once
   In order to update text that has been copied into many courses
   As a site administrator
@@ -10,7 +10,7 @@ Feature: Edit every copy of a Text block at once
       | Biology   | BIO       |
       | Chemistry | CHEM      |
       | History   | HIST      |
-    And the following "tool_le_block_sorteur > html blocks" exist:
+    And the following "tool_le_block_busteur > html blocks" exist:
       | title   | text              | contextlevel | reference |
       | Support | <p>Ring x5555</p> | Course       | BIO       |
       | Support | <p>Ring x5555</p> | Course       | CHEM      |

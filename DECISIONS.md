@@ -20,7 +20,7 @@ in the project folder), approved by Pierre on 2026-12-07.
   slow for a large site. Each block is checked again just before it is changed; one that changed since the index
   was built is skipped and reported.
 - **D10** Changes over 100 copies run in the background.
-- **D11** Capability `tool/le_block_sorteur:manage`, no archetype. One event per block changed, logged against the
+- **D11** Capability `tool/le_block_busteur:manage`, no archetype. One event per block changed, logged against the
   page the block is on.
 - **D13** Background changes work in batches of 1,000, one transaction per block; a stopped run resumes.
 - **D14** A delete that removes every block of a type says so on the confirm page.

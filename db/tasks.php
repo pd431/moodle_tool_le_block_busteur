@@ -17,7 +17,7 @@
 /**
  * Scheduled tasks.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,7 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $tasks = [
     [
-        'classname' => 'tool_le_block_sorteur\task\build_index',
+        'classname' => 'tool_le_block_busteur\task\build_index',
         'blocking' => 0,
         'minute' => '30',
         'hour' => '2',
@@ -35,7 +35,7 @@ $tasks = [
         'dayofweek' => '*',
     ],
     [
-        'classname' => 'tool_le_block_sorteur\task\cleanup',
+        'classname' => 'tool_le_block_busteur\task\cleanup',
         'blocking' => 0,
         'minute' => '45',
         'hour' => '3',

@@ -17,9 +17,9 @@
 /**
  * Test sites only: add many Text blocks to existing courses, then time the index build and the list query.
  *
- * Refuses to run unless $CFG->tool_le_block_sorteur_allow_seed is true in config.php.
+ * Refuses to run unless $CFG->tool_le_block_busteur_allow_seed is true in config.php.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -30,8 +30,8 @@ require(__DIR__ . '/../../../../config.php');
 require_once($CFG->libdir . '/clilib.php');
 
 [$options] = cli_get_params(['blocks' => 0, 'variants' => 500, 'help' => false], ['h' => 'help']);
-if ($options['help'] || empty($CFG->tool_le_block_sorteur_allow_seed)) {
-    cli_writeln("Test sites only. Set \$CFG->tool_le_block_sorteur_allow_seed = true, then:
+if ($options['help'] || empty($CFG->tool_le_block_busteur_allow_seed)) {
+    cli_writeln("Test sites only. Set \$CFG->tool_le_block_busteur_allow_seed = true, then:
 php seed_perf.php --blocks=100000 [--variants=500]   add Text blocks (0 = only time the build and the list)");
     exit(0);
 }
@@ -61,10 +61,10 @@ context_helper::create_instances(CONTEXT_BLOCK);
 cli_writeln('Blocks on the site: ' . $DB->count_records('block_instances'));
 
 $start = microtime(true);
-$count = (new \tool_le_block_sorteur\local\indexer())->build(true);
+$count = (new \tool_le_block_busteur\local\indexer())->build(true);
 cli_writeln(sprintf('Index build: %d blocks in %.1f s', $count, microtime(true) - $start));
 
-$repository = new \tool_le_block_sorteur\local\repository();
+$repository = new \tool_le_block_busteur\local\repository();
 foreach (['copies', 'viacategory', 'courses'] as $sort) {
     $start = microtime(true);
     $repository->page('', $sort, false, 0, 50);

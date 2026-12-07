@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace tool_le_block_sorteur\privacy;
+namespace tool_le_block_busteur\privacy;
 
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\approved_contextlist;
@@ -28,7 +28,7 @@ use core_privacy\local\request\writer;
  *
  * Block content is not user data. The index holds no user data.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -43,7 +43,7 @@ class provider implements
      * @return collection
      */
     public static function get_metadata(collection $collection): collection {
-        $collection->add_database_table('tool_le_block_sorteur_chg', [
+        $collection->add_database_table('tool_le_block_busteur_chg', [
             'userid' => 'privacy:metadata:chg:userid',
             'timecreated' => 'privacy:metadata:chg:timecreated',
         ], 'privacy:metadata:chg');
@@ -61,7 +61,7 @@ class provider implements
         $contextlist->add_from_sql(
             "SELECT ctx.id FROM {context} ctx
                                      WHERE ctx.contextlevel = :level
-                                       AND EXISTS (SELECT 1 FROM {tool_le_block_sorteur_chg} c WHERE c.userid = :userid)",
+                                       AND EXISTS (SELECT 1 FROM {tool_le_block_busteur_chg} c WHERE c.userid = :userid)",
             ['level' => CONTEXT_SYSTEM, 'userid' => $userid]
         );
         return $contextlist;
@@ -76,7 +76,7 @@ class provider implements
         if ($userlist->get_context()->contextlevel !== CONTEXT_SYSTEM) {
             return;
         }
-        $userlist->add_from_sql('userid', 'SELECT userid FROM {tool_le_block_sorteur_chg}', []);
+        $userlist->add_from_sql('userid', 'SELECT userid FROM {tool_le_block_busteur_chg}', []);
     }
 
     /**
@@ -91,14 +91,14 @@ class provider implements
                 continue;
             }
             $changes = $DB->get_records(
-                'tool_le_block_sorteur_chg',
+                'tool_le_block_busteur_chg',
                 ['userid' => $contextlist->get_user()->id],
                 'id',
                 'id, action, description, total, timecreated'
             );
             if ($changes) {
                 writer::with_context($context)->export_data(
-                    [get_string('pluginname', 'tool_le_block_sorteur')],
+                    [get_string('pluginname', 'tool_le_block_busteur')],
                     (object) ['changes' => array_values($changes)]
                 );
             }
@@ -113,7 +113,7 @@ class provider implements
     public static function delete_data_for_all_users_in_context(\context $context) {
         global $DB;
         if ($context->contextlevel === CONTEXT_SYSTEM) {
-            $DB->set_field('tool_le_block_sorteur_chg', 'userid', 0);
+            $DB->set_field('tool_le_block_busteur_chg', 'userid', 0);
         }
     }
 
@@ -126,7 +126,7 @@ class provider implements
         global $DB;
         foreach ($contextlist->get_contexts() as $context) {
             if ($context->contextlevel === CONTEXT_SYSTEM) {
-                $DB->set_field('tool_le_block_sorteur_chg', 'userid', 0, ['userid' => $contextlist->get_user()->id]);
+                $DB->set_field('tool_le_block_busteur_chg', 'userid', 0, ['userid' => $contextlist->get_user()->id]);
             }
         }
     }
@@ -142,6 +142,6 @@ class provider implements
             return;
         }
         [$insql, $params] = $DB->get_in_or_equal($userlist->get_userids(), SQL_PARAMS_NAMED);
-        $DB->set_field_select('tool_le_block_sorteur_chg', 'userid', 0, "userid $insql", $params);
+        $DB->set_field_select('tool_le_block_busteur_chg', 'userid', 0, "userid $insql", $params);
     }
 }

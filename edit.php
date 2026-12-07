@@ -17,7 +17,7 @@
 /**
  * Edit every copy of one Text block (DECISIONS.md D6).
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,23 +25,23 @@
 require_once(__DIR__ . '/../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
-use tool_le_block_sorteur\local\actions;
-use tool_le_block_sorteur\local\fingerprint;
-use tool_le_block_sorteur\local\repository;
+use tool_le_block_busteur\local\actions;
+use tool_le_block_busteur\local\fingerprint;
+use tool_le_block_busteur\local\repository;
 
 $fp = required_param('fp', PARAM_ALPHANUM);
 
-admin_externalpage_setup('tool_le_block_sorteur_list');
-$PAGE->set_url(new moodle_url('/admin/tool/le_block_sorteur/edit.php', ['fp' => $fp]));
-$listurl = new moodle_url('/admin/tool/le_block_sorteur/index.php');
+admin_externalpage_setup('tool_le_block_busteur_list');
+$PAGE->set_url(new moodle_url('/admin/tool/le_block_busteur/edit.php', ['fp' => $fp]));
+$listurl = new moodle_url('/admin/tool/le_block_busteur/index.php');
 
 $sample = actions::sample_instance($fp);
 if (!$sample || $sample->blockname !== 'html') {
-    redirect($listurl, get_string('cannotedit', 'tool_le_block_sorteur'), null, \core\output\notification::NOTIFY_WARNING);
+    redirect($listurl, get_string('cannotedit', 'tool_le_block_busteur'), null, \core\output\notification::NOTIFY_WARNING);
 }
 $totals = (new repository())->totals(['fingerprints' => [$fp]]);
 $a = (object) ['copies' => (int) $totals->copies, 'courses' => (int) $totals->courses];
-$form = new \tool_le_block_sorteur\form\edit_form(null, ['scope' => get_string('editscope', 'tool_le_block_sorteur', $a)]);
+$form = new \tool_le_block_busteur\form\edit_form(null, ['scope' => get_string('editscope', 'tool_le_block_busteur', $a)]);
 
 if ($form->is_cancelled()) {
     redirect($listurl);
@@ -49,8 +49,8 @@ if ($form->is_cancelled()) {
 if ($data = $form->get_data()) {
     $changeid = actions::create_edit($fp, (string) $data->title, $data->text);
     $ran = actions::run_or_queue($changeid);
-    $url = new moodle_url('/admin/tool/le_block_sorteur/changes.php', ['id' => $changeid]);
-    redirect($url, $ran ? '' : get_string('queued', 'tool_le_block_sorteur', $a->copies));
+    $url = new moodle_url('/admin/tool/le_block_busteur/changes.php', ['id' => $changeid]);
+    redirect($url, $ran ? '' : get_string('queued', 'tool_le_block_busteur', $a->copies));
 }
 
 $config = fingerprint::decode_config($sample->configdata) ?? new stdClass();
@@ -72,6 +72,6 @@ $form->set_data([
 ]);
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('editheading', 'tool_le_block_sorteur'));
+echo $OUTPUT->heading(get_string('editheading', 'tool_le_block_busteur'));
 $form->display();
 echo $OUTPUT->footer();

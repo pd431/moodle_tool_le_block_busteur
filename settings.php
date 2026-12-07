@@ -17,24 +17,24 @@
 /**
  * Admin pages.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
 defined('MOODLE_INTERNAL') || die();
 
-if ($hassiteconfig || has_capability('tool/le_block_sorteur:manage', context_system::instance())) {
+if ($hassiteconfig || has_capability('tool/le_block_busteur:manage', context_system::instance())) {
     $ADMIN->add('reports', new admin_externalpage(
-        'tool_le_block_sorteur_list',
-        new lang_string('blocklist', 'tool_le_block_sorteur'),
-        new moodle_url('/admin/tool/le_block_sorteur/index.php'),
-        'tool/le_block_sorteur:manage'
+        'tool_le_block_busteur_list',
+        new lang_string('blocklist', 'tool_le_block_busteur'),
+        new moodle_url('/admin/tool/le_block_busteur/index.php'),
+        'tool/le_block_busteur:manage'
     ));
     $ADMIN->add('reports', new admin_externalpage(
-        'tool_le_block_sorteur_changes',
-        new lang_string('recentchanges', 'tool_le_block_sorteur'),
-        new moodle_url('/admin/tool/le_block_sorteur/changes.php'),
-        'tool/le_block_sorteur:manage'
+        'tool_le_block_busteur_changes',
+        new lang_string('recentchanges', 'tool_le_block_busteur'),
+        new moodle_url('/admin/tool/le_block_busteur/changes.php'),
+        'tool/le_block_busteur:manage'
     ));
 }

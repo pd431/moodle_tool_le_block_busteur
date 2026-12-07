@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace tool_le_block_sorteur;
+namespace tool_le_block_busteur;
 
 /**
  * Who can use the block list (DECISIONS.md D11).
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  * @coversNothing
@@ -32,9 +32,9 @@ final class access_test extends \advanced_testcase {
         $managerrole = $DB->get_field('role', 'id', ['shortname' => 'manager']);
         role_assign($managerrole, $manager->id, \context_system::instance());
         $system = \context_system::instance();
-        $this->assertFalse(has_capability('tool/le_block_sorteur:manage', $system, $manager));
-        $this->assertTrue(has_capability('tool/le_block_sorteur:manage', $system, get_admin()));
-        assign_capability('tool/le_block_sorteur:manage', CAP_ALLOW, $managerrole, $system);
-        $this->assertTrue(has_capability('tool/le_block_sorteur:manage', $system, $manager));
+        $this->assertFalse(has_capability('tool/le_block_busteur:manage', $system, $manager));
+        $this->assertTrue(has_capability('tool/le_block_busteur:manage', $system, get_admin()));
+        assign_capability('tool/le_block_busteur:manage', CAP_ALLOW, $managerrole, $system);
+        $this->assertTrue(has_capability('tool/le_block_busteur:manage', $system, $manager));
     }
 }

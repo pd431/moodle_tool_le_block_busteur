@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace tool_le_block_sorteur\event;
+namespace tool_le_block_busteur\event;
 
 /**
  * A block was restored from the block list. Logged against the page the block is on (DECISIONS.md D11).
@@ -24,7 +24,7 @@ namespace tool_le_block_sorteur\event;
  *      - string blockname: block type
  * }
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -44,7 +44,7 @@ class block_restored extends \core\event\base {
      * @return string
      */
     public static function get_name() {
-        return get_string('event_block_restored', 'tool_le_block_sorteur');
+        return get_string('event_block_restored', 'tool_le_block_busteur');
     }
 
     /**
@@ -63,7 +63,7 @@ class block_restored extends \core\event\base {
      * @return \moodle_url
      */
     public function get_url() {
-        return new \moodle_url('/admin/tool/le_block_sorteur/changes.php', ['id' => $this->other['changeid']]);
+        return new \moodle_url('/admin/tool/le_block_busteur/changes.php', ['id' => $this->other['changeid']]);
     }
 
     /**

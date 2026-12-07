@@ -14,9 +14,9 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace tool_le_block_sorteur\output;
+namespace tool_le_block_busteur\output;
 
-use tool_le_block_sorteur\local\fingerprint;
+use tool_le_block_busteur\local\fingerprint;
 
 /**
  * What a block looks like in the list (DECISIONS.md D5).
@@ -24,7 +24,7 @@ use tool_le_block_sorteur\local\fingerprint;
  * Text blocks are rendered with Moodle's normal cleaning, so scripts (Twitter timelines, for
  * instance) are removed and show as their fallback link. Other blocks show their title, or nothing.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

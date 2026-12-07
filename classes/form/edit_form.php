@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace tool_le_block_sorteur\form;
+namespace tool_le_block_busteur\form;
 
 defined('MOODLE_INTERNAL') || die();
 
@@ -23,7 +23,7 @@ require_once($CFG->libdir . '/formslib.php');
 /**
  * Edit every copy of a Text block: the same fields as the Text block's own form.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -43,7 +43,7 @@ class edit_form extends \moodleform {
             'text',
             get_string('configcontent', 'block_html'),
             null,
-            \tool_le_block_sorteur\local\actions::editor_options()
+            \tool_le_block_busteur\local\actions::editor_options()
         );
         $mform->setType('text', PARAM_RAW); // Cleaned on output, as block_html does.
         $this->add_action_buttons(true, get_string('savechanges'));

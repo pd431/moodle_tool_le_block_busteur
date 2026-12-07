@@ -15,13 +15,13 @@
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
 /**
- * Behat data generator: "the following "tool_le_block_sorteur > html blocks" exist".
+ * Behat data generator: "the following "tool_le_block_busteur > html blocks" exist".
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class behat_tool_le_block_sorteur_generator extends behat_generator_base {
+class behat_tool_le_block_busteur_generator extends behat_generator_base {
     /**
      * Entities.
      *

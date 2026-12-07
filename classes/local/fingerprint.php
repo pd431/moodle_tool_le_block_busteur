@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace tool_le_block_sorteur\local;
+namespace tool_le_block_busteur\local;
 
 /**
  * What makes two blocks "the same": one owner for the rule (DECISIONS.md D2, D3).
@@ -24,7 +24,7 @@ namespace tool_le_block_sorteur\local;
  * by name and content. Any difference, even one space, is a different block. A block with no
  * settings, or an empty settings object, only has its type.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

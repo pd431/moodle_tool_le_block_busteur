@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace tool_le_block_sorteur\local;
+namespace tool_le_block_busteur\local;
 
 /**
  * Edit every copy, delete every copy, and undo either (DECISIONS.md D6 to D10, D13).
@@ -24,7 +24,7 @@ namespace tool_le_block_sorteur\local;
  * then changed, in its own transaction. Items left pending by a stopped run are picked up by the next
  * run, so a large change survives a cron restart.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -71,7 +71,7 @@ class actions {
         global $DB;
         $sample = self::sample_instance($fingerprint);
         if (!$sample || $sample->blockname !== 'html') {
-            throw new \moodle_exception('cannotedit', 'tool_le_block_sorteur');
+            throw new \moodle_exception('cannotedit', 'tool_le_block_busteur');
         }
         $config = fingerprint::decode_config($sample->configdata) ?? new \stdClass();
         $config->title = $title;
@@ -79,7 +79,7 @@ class actions {
         $changeid = self::create(
             'edit',
             ['fingerprints' => [$fingerprint]],
-            get_string('description_edit', 'tool_le_block_sorteur', format_string($title)),
+            get_string('description_edit', 'tool_le_block_busteur', format_string($title)),
             null
         );
         // Stage the new files once in the plugin's own area; each copy gets them from there.
@@ -92,7 +92,7 @@ class actions {
             self::editor_options(),
             $text['text']
         );
-        $DB->set_field('tool_le_block_sorteur_chg', 'newconfig', fingerprint::encode_config($config), ['id' => $changeid]);
+        $DB->set_field('tool_le_block_busteur_chg', 'newconfig', fingerprint::encode_config($config), ['id' => $changeid]);
         return $changeid;
     }
 
@@ -115,7 +115,7 @@ class actions {
     public static function sample_instance(string $fingerprint): ?\stdClass {
         global $DB;
         $id = $DB->get_field_sql(
-            'SELECT MIN(blockinstanceid) FROM {tool_le_block_sorteur_idx} WHERE fingerprint = ?',
+            'SELECT MIN(blockinstanceid) FROM {tool_le_block_busteur_idx} WHERE fingerprint = ?',
             [$fingerprint]
         );
         return $id ? ($DB->get_record('block_instances', ['id' => $id]) ?: null) : null;
@@ -130,13 +130,13 @@ class actions {
      */
     public static function run_or_queue(int $changeid, bool $undo = false): bool {
         global $DB;
-        $change = $DB->get_record('tool_le_block_sorteur_chg', ['id' => $changeid], '*', MUST_EXIST);
+        $change = $DB->get_record('tool_le_block_busteur_chg', ['id' => $changeid], '*', MUST_EXIST);
         if ($change->total <= self::INLINE_LIMIT) {
             $undo ? self::undo($changeid) : self::run($changeid);
             return true;
         }
-        $DB->set_field('tool_le_block_sorteur_chg', 'state', $undo ? 'undoing' : 'queued', ['id' => $changeid]);
-        $task = new \tool_le_block_sorteur\task\process_change();
+        $DB->set_field('tool_le_block_busteur_chg', 'state', $undo ? 'undoing' : 'queued', ['id' => $changeid]);
+        $task = new \tool_le_block_busteur\task\process_change();
         $task->set_custom_data(['changeid' => $changeid, 'undo' => $undo]);
         $task->set_userid((int) $change->userid);
         \core\task\manager::queue_adhoc_task($task, true);
@@ -152,7 +152,7 @@ class actions {
         global $DB;
         $lock = self::lock($changeid);
         try {
-            $change = $DB->get_record('tool_le_block_sorteur_chg', ['id' => $changeid], '*', MUST_EXIST);
+            $change = $DB->get_record('tool_le_block_busteur_chg', ['id' => $changeid], '*', MUST_EXIST);
             if (in_array($change->state, ['done', 'undoing', 'undone'])) {
                 return;
             }
@@ -160,7 +160,7 @@ class actions {
             $indexer = new indexer();
             while (
                 $items = $DB->get_records(
-                    'tool_le_block_sorteur_item',
+                    'tool_le_block_busteur_item',
                     ['changeid' => $changeid, 'state' => self::PENDING],
                     'id',
                     '*',
@@ -174,7 +174,7 @@ class actions {
                     $touched[] = (int) $item->blockinstanceid;
                 }
                 $indexer->refresh($touched);
-                $DB->set_field('tool_le_block_sorteur_chg', 'timemodified', time(), ['id' => $changeid]);
+                $DB->set_field('tool_le_block_busteur_chg', 'timemodified', time(), ['id' => $changeid]);
             }
             self::set_state($changeid, 'done');
         } finally {
@@ -191,7 +191,7 @@ class actions {
         global $DB;
         $lock = self::lock($changeid);
         try {
-            $change = $DB->get_record('tool_le_block_sorteur_chg', ['id' => $changeid], '*', MUST_EXIST);
+            $change = $DB->get_record('tool_le_block_busteur_chg', ['id' => $changeid], '*', MUST_EXIST);
             if ($change->state === 'undone') {
                 return;
             }
@@ -199,7 +199,7 @@ class actions {
             $indexer = new indexer();
             while (
                 $items = $DB->get_records(
-                    'tool_le_block_sorteur_item',
+                    'tool_le_block_busteur_item',
                     ['changeid' => $changeid, 'state' => self::DONE],
                     'id',
                     '*',
@@ -228,14 +228,14 @@ class actions {
         global $DB;
         $system = \context_system::instance();
         $fs = get_file_storage();
-        $rs = $DB->get_recordset('tool_le_block_sorteur_item', ['changeid' => $changeid], '', 'id');
+        $rs = $DB->get_recordset('tool_le_block_busteur_item', ['changeid' => $changeid], '', 'id');
         foreach ($rs as $item) {
             $fs->delete_area_files($system->id, snapshot::COMPONENT, 'snapshot', $item->id);
         }
         $rs->close();
         $fs->delete_area_files($system->id, snapshot::COMPONENT, 'edit', $changeid);
-        $DB->delete_records('tool_le_block_sorteur_item', ['changeid' => $changeid]);
-        $DB->delete_records('tool_le_block_sorteur_chg', ['id' => $changeid]);
+        $DB->delete_records('tool_le_block_busteur_item', ['changeid' => $changeid]);
+        $DB->delete_records('tool_le_block_busteur_chg', ['id' => $changeid]);
     }
 
     /**
@@ -247,7 +247,7 @@ class actions {
     public static function counts(int $changeid): array {
         global $DB;
         $counts = array_fill_keys([self::PENDING, self::DONE, self::SKIPPED, self::FAILED, self::UNDONE, self::UNDOFAILED], 0);
-        $rows = $DB->get_records_sql('SELECT state, COUNT(1) AS n FROM {tool_le_block_sorteur_item}
+        $rows = $DB->get_records_sql('SELECT state, COUNT(1) AS n FROM {tool_le_block_busteur_item}
                                        WHERE changeid = ? GROUP BY state', [$changeid]);
         foreach ($rows as $row) {
             $counts[(int) $row->state] = (int) $row->n;
@@ -267,7 +267,7 @@ class actions {
     private static function create(string $action, array $selection, string $description, ?string $newconfig): int {
         global $DB, $USER;
         $now = time();
-        $changeid = $DB->insert_record('tool_le_block_sorteur_chg', (object) [
+        $changeid = $DB->insert_record('tool_le_block_busteur_chg', (object) [
             'userid' => $USER->id,
             'action' => $action,
             'state' => 'queued',
@@ -280,13 +280,13 @@ class actions {
         [$where, $params] = repository::selection_sql($selection);
         $params['changeid'] = $changeid;
         $params['pending'] = self::PENDING;
-        $DB->execute("INSERT INTO {tool_le_block_sorteur_item} (changeid, blockinstanceid, fingerprint, state, courseid,
+        $DB->execute("INSERT INTO {tool_le_block_busteur_item} (changeid, blockinstanceid, fingerprint, state, courseid,
                              blockname, parentcontextid)
                       SELECT :changeid, i.blockinstanceid, i.fingerprint, :pending, i.courseid, i.blockname, i.parentcontextid
-                        FROM {tool_le_block_sorteur_idx} i
+                        FROM {tool_le_block_busteur_idx} i
                        WHERE $where", $params);
-        $total = $DB->count_records('tool_le_block_sorteur_item', ['changeid' => $changeid]);
-        $DB->set_field('tool_le_block_sorteur_chg', 'total', $total, ['id' => $changeid]);
+        $total = $DB->count_records('tool_le_block_busteur_item', ['changeid' => $changeid]);
+        $DB->set_field('tool_le_block_busteur_chg', 'total', $total, ['id' => $changeid]);
         return $changeid;
     }
 
@@ -312,10 +312,10 @@ class actions {
             snapshot::take($item, $instance);
             if ($change->action === 'delete') {
                 blocks_delete_instance($instance);
-                $event = \tool_le_block_sorteur\event\block_deleted::class;
+                $event = \tool_le_block_busteur\event\block_deleted::class;
             } else {
                 self::write_edit($change, $instance);
-                $event = \tool_le_block_sorteur\event\block_edited::class;
+                $event = \tool_le_block_busteur\event\block_edited::class;
             }
             self::finish_item($item, self::DONE, null);
             $transaction->allow_commit();
@@ -372,10 +372,10 @@ class actions {
             } else {
                 $instance = $DB->get_record('block_instances', ['id' => $item->blockinstanceid]);
                 if (!$instance) {
-                    throw new \moodle_exception('reason_gone', 'tool_le_block_sorteur');
+                    throw new \moodle_exception('reason_gone', 'tool_le_block_busteur');
                 }
                 if ($instance->configdata !== $change->newconfig) {
-                    throw new \moodle_exception('reason_changedsinceedit', 'tool_le_block_sorteur');
+                    throw new \moodle_exception('reason_changedsinceedit', 'tool_le_block_busteur');
                 }
                 snapshot::restore_edited($item, $instance);
                 $id = (int) $instance->id;
@@ -387,7 +387,7 @@ class actions {
             self::finish_item($item, self::UNDOFAILED, \core_text::substr($e->getMessage(), 0, 255));
             return 0;
         }
-        self::trigger(\tool_le_block_sorteur\event\block_restored::class, $item, $change, $id);
+        self::trigger(\tool_le_block_busteur\event\block_restored::class, $item, $change, $id);
         return $id;
     }
 
@@ -402,7 +402,7 @@ class actions {
         global $DB;
         $item->state = $state;
         $item->reason = $reason;
-        $DB->update_record('tool_le_block_sorteur_item', (object) [
+        $DB->update_record('tool_le_block_busteur_item', (object) [
             'id' => $item->id, 'state' => $state, 'reason' => $reason, 'newinstanceid' => (int) ($item->newinstanceid ?? 0),
         ]);
     }
@@ -432,7 +432,7 @@ class actions {
      */
     private static function set_state(int $changeid, string $state): void {
         global $DB;
-        $DB->update_record('tool_le_block_sorteur_chg', (object) ['id' => $changeid, 'state' => $state, 'timemodified' => time()]);
+        $DB->update_record('tool_le_block_busteur_chg', (object) ['id' => $changeid, 'state' => $state, 'timemodified' => time()]);
     }
 
     /**
@@ -442,10 +442,10 @@ class actions {
      * @return \core\lock\lock
      */
     private static function lock(int $changeid): \core\lock\lock {
-        $factory = \core\lock\lock_config::get_lock_factory('tool_le_block_sorteur');
+        $factory = \core\lock\lock_config::get_lock_factory('tool_le_block_busteur');
         $lock = $factory->get_lock('change' . $changeid, 5);
         if (!$lock) {
-            throw new \moodle_exception('changebusy', 'tool_le_block_sorteur');
+            throw new \moodle_exception('changebusy', 'tool_le_block_busteur');
         }
         return $lock;
     }

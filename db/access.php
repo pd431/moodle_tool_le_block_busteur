@@ -17,7 +17,7 @@
 /**
  * Capabilities.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -26,7 +26,7 @@ defined('MOODLE_INTERNAL') || die();
 
 $capabilities = [
     // See DECISIONS.md D11: no archetype, so only site admins until someone grants it.
-    'tool/le_block_sorteur:manage' => [
+    'tool/le_block_busteur:manage' => [
         'riskbitmask' => RISK_CONFIG | RISK_DATALOSS | RISK_XSS,
         'captype' => 'write',
         'contextlevel' => CONTEXT_SYSTEM,

@@ -22,9 +22,9 @@ templates.
 
 ## Tables
 
-- `tool_le_block_sorteur_idx`: one row per block instance (fingerprint, course, visible, reach). Rebuilt nightly in
+- `tool_le_block_busteur_idx`: one row per block instance (fingerprint, course, visible, reach). Rebuilt nightly in
   full; refreshed for the blocks a change touches.
-- `tool_le_block_sorteur_chg`: one row per edit or delete.
-- `tool_le_block_sorteur_item`: one row per block a change touches, holding the block as it was. Its files are in
+- `tool_le_block_busteur_chg`: one row per edit or delete.
+- `tool_le_block_busteur_item`: one row per block a change touches, holding the block as it was. Its files are in
   the plugin's `snapshot` file area (system context, item id = item row id, path `/<filearea>/<itemid><path>`).
   An edit's new files are staged once in the `edit` file area (item id = change id).

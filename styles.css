@@ -1,23 +1,23 @@
-.tool-le-block-sorteur .tool-le-block-sorteur-preview {
+.tool-le-block-busteur .tool-le-block-busteur-preview {
     max-width: 40rem;
     overflow-wrap: anywhere;
 }
 
-.tool-le-block-sorteur .tool-le-block-sorteur-preview.is-collapsed {
+.tool-le-block-busteur .tool-le-block-busteur-preview.is-collapsed {
     max-height: 200px;
     overflow: hidden;
 }
 
-.tool-le-block-sorteur .tool-le-block-sorteur-preview img {
+.tool-le-block-busteur .tool-le-block-busteur-preview img {
     max-width: 100%;
     height: auto;
 }
 
-.tool-le-block-sorteur .tool-le-block-sorteur-select {
+.tool-le-block-busteur .tool-le-block-busteur-select {
     width: 2.5rem;
 }
 
-.tool-le-block-sorteur .tool-le-block-sorteur-bar {
+.tool-le-block-busteur .tool-le-block-busteur-bar {
     position: sticky;
     top: 60px;
     z-index: 2;

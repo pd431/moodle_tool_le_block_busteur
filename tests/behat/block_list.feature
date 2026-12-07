@@ -1,4 +1,4 @@
-@tool @tool_le_block_sorteur
+@tool @tool_le_block_busteur
 Feature: One list of every distinct block on the site
   In order to see which blocks course imports have copied everywhere
   As a site administrator
@@ -16,7 +16,7 @@ Feature: One list of every distinct block on the site
     And the following "activities" exist:
       | activity | name       | course | idnumber |
       | assign   | Lab report | BIO    | a1       |
-    And the following "tool_le_block_sorteur > html blocks" exist:
+    And the following "tool_le_block_busteur > html blocks" exist:
       | title   | text              | contextlevel    | reference | pagetypepattern |
       | Support | <p>Ring x5555</p> | Course          | BIO       | course-view-*   |
       | Support | <p>Ring x5555</p> | Course          | BIO       | course-view-*   |
@@ -52,7 +52,7 @@ Feature: One list of every distinct block on the site
     And I should not see "Ring x5555"
 
   Scenario: A category block shown on sub-pages counts the courses it reaches, and can be sorted on
-    Given the following "tool_le_block_sorteur > html blocks" exist:
+    Given the following "tool_le_block_busteur > html blocks" exist:
       | title  | text          | contextlevel | reference | pagetypepattern | showinsubcontexts |
       | Notice | <p>Closed</p> | Category     | SCI       | course-view-*   | 1                 |
     And the block list is up to date
@@ -65,7 +65,7 @@ Feature: One list of every distinct block on the site
     Then "Closed" "text" should appear before "Ring x5555" "text"
 
   Scenario: Long blocks get a Show more button
-    Given the following "tool_le_block_sorteur > html blocks" exist:
+    Given the following "tool_le_block_busteur > html blocks" exist:
       | title | text                                                                                                                                                                                                                                                                                                                         | contextlevel | reference |
       | Long  | <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat.</p> | Course       | BIO       |
     And the block list is up to date
@@ -74,7 +74,7 @@ Feature: One list of every distinct block on the site
     And "Show more" "button" should not exist in the "Chapter 3" "table_row"
 
   Scenario: Scripts in a block are not run in the preview
-    Given the following "tool_le_block_sorteur > html blocks" exist:
+    Given the following "tool_le_block_busteur > html blocks" exist:
       | title   | text                                                                      | contextlevel | reference |
       | Twitter | <a href="https://x.com/uni">Tweets by uni</a><script>var x = 1;</script> | Course       | BIO       |
     And the block list is up to date
@@ -86,7 +86,7 @@ Feature: One list of every distinct block on the site
     Given the following "users" exist:
       | username |
       | student1 |
-    And the following "tool_le_block_sorteur > html blocks" exist:
+    And the following "tool_le_block_busteur > html blocks" exist:
       | title | text                 | contextlevel | reference | pagetypepattern |
       | Mine  | <p>Private notes</p> | User         | student1  | my-index        |
     And the block list is up to date

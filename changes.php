@@ -17,7 +17,7 @@
 /**
  * Recent changes made from the block list, their outcome, and Undo (DECISIONS.md D8).
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,22 +25,22 @@
 require_once(__DIR__ . '/../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
-use tool_le_block_sorteur\local\actions;
+use tool_le_block_busteur\local\actions;
 
 $id = optional_param('id', 0, PARAM_INT);
 $undo = optional_param('undo', 0, PARAM_INT);
 
-admin_externalpage_setup('tool_le_block_sorteur_changes');
-$PAGE->set_url(new moodle_url('/admin/tool/le_block_sorteur/changes.php', $id ? ['id' => $id] : []));
+admin_externalpage_setup('tool_le_block_busteur_changes');
+$PAGE->set_url(new moodle_url('/admin/tool/le_block_busteur/changes.php', $id ? ['id' => $id] : []));
 
 if ($undo && confirm_sesskey()) {
-    $change = $DB->get_record('tool_le_block_sorteur_chg', ['id' => $undo], '*', MUST_EXIST);
-    $url = new moodle_url('/admin/tool/le_block_sorteur/changes.php', ['id' => $undo]);
+    $change = $DB->get_record('tool_le_block_busteur_chg', ['id' => $undo], '*', MUST_EXIST);
+    $url = new moodle_url('/admin/tool/le_block_busteur/changes.php', ['id' => $undo]);
     if ($change->state !== 'done') {
-        redirect($url, get_string('cannotundo', 'tool_le_block_sorteur'), null, \core\output\notification::NOTIFY_WARNING);
+        redirect($url, get_string('cannotundo', 'tool_le_block_busteur'), null, \core\output\notification::NOTIFY_WARNING);
     }
     $ran = actions::run_or_queue($undo, true);
-    redirect($url, $ran ? '' : get_string('undoqueued', 'tool_le_block_sorteur'));
+    redirect($url, $ran ? '' : get_string('undoqueued', 'tool_le_block_busteur'));
 }
 
 /**
@@ -49,7 +49,7 @@ if ($undo && confirm_sesskey()) {
  * @param stdClass $change
  * @return array
  */
-function tool_le_block_sorteur_change_row(stdClass $change): array {
+function tool_le_block_busteur_change_row(stdClass $change): array {
     global $DB;
     $counts = actions::counts((int) $change->id);
     $a = (object) [
@@ -61,11 +61,11 @@ function tool_le_block_sorteur_change_row(stdClass $change): array {
         'total' => (int) $change->total,
         'processed' => (int) $change->total - $counts[actions::PENDING],
     ];
-    $result = get_string('result_' . $change->action, 'tool_le_block_sorteur', $a);
+    $result = get_string('result_' . $change->action, 'tool_le_block_busteur', $a);
     if (in_array($change->state, ['queued', 'running'])) {
-        $result = get_string('progress', 'tool_le_block_sorteur', $a);
+        $result = get_string('progress', 'tool_le_block_busteur', $a);
     } else if (in_array($change->state, ['undoing', 'undone'])) {
-        $result .= ' ' . get_string('result_undo', 'tool_le_block_sorteur', $a);
+        $result .= ' ' . get_string('result_undo', 'tool_le_block_busteur', $a);
     }
     $user = $DB->get_record('user', ['id' => $change->userid]);
     return [
@@ -73,20 +73,20 @@ function tool_le_block_sorteur_change_row(stdClass $change): array {
         'time' => userdate($change->timecreated),
         'user' => $user ? fullname($user) : '',
         'description' => format_string($change->description),
-        'state' => get_string('state_' . $change->state, 'tool_le_block_sorteur'),
+        'state' => get_string('state_' . $change->state, 'tool_le_block_busteur'),
         'result' => $result,
-        'url' => (new moodle_url('/admin/tool/le_block_sorteur/changes.php', ['id' => $change->id]))->out(false),
+        'url' => (new moodle_url('/admin/tool/le_block_busteur/changes.php', ['id' => $change->id]))->out(false),
         'canundo' => $change->state === 'done' && $a->done > 0,
     ];
 }
 
-$context = ['sesskey' => sesskey(), 'action' => (new moodle_url('/admin/tool/le_block_sorteur/changes.php'))->out(false)];
+$context = ['sesskey' => sesskey(), 'action' => (new moodle_url('/admin/tool/le_block_busteur/changes.php'))->out(false)];
 if ($id) {
-    $change = $DB->get_record('tool_le_block_sorteur_chg', ['id' => $id], '*', MUST_EXIST);
-    $context['change'] = tool_le_block_sorteur_change_row($change);
+    $change = $DB->get_record('tool_le_block_busteur_chg', ['id' => $id], '*', MUST_EXIST);
+    $context['change'] = tool_le_block_busteur_change_row($change);
     $problems = [];
     $sql = "SELECT it.id, it.state, it.reason, c.fullname
-              FROM {tool_le_block_sorteur_item} it
+              FROM {tool_le_block_busteur_item} it
          LEFT JOIN {course} c ON c.id = it.courseid
              WHERE it.changeid = :id AND it.state IN (:skipped, :failed, :undofailed)
           ORDER BY c.fullname, it.id";
@@ -95,22 +95,22 @@ if ($id) {
     $sm = get_string_manager();
     foreach ($rs as $item) {
         $reason = (string) $item->reason;
-        if ($sm->string_exists($reason, 'tool_le_block_sorteur')) {
-            $reason = get_string($reason, 'tool_le_block_sorteur');
+        if ($sm->string_exists($reason, 'tool_le_block_busteur')) {
+            $reason = get_string($reason, 'tool_le_block_busteur');
         }
-        $where = $item->fullname !== null ? format_string($item->fullname) : get_string('notincourse', 'tool_le_block_sorteur');
-        $problems[] = ['text' => get_string('problem', 'tool_le_block_sorteur', (object) ['where' => $where, 'reason' => $reason])];
+        $where = $item->fullname !== null ? format_string($item->fullname) : get_string('notincourse', 'tool_le_block_busteur');
+        $problems[] = ['text' => get_string('problem', 'tool_le_block_busteur', (object) ['where' => $where, 'reason' => $reason])];
     }
     $rs->close();
     $context['problems'] = $problems;
     $context['hasproblems'] = !empty($problems);
 } else {
-    $changes = $DB->get_records('tool_le_block_sorteur_chg', null, 'timecreated DESC, id DESC', '*', 0, 100);
-    $context['changes'] = array_values(array_map('tool_le_block_sorteur_change_row', $changes));
+    $changes = $DB->get_records('tool_le_block_busteur_chg', null, 'timecreated DESC, id DESC', '*', 0, 100);
+    $context['changes'] = array_values(array_map('tool_le_block_busteur_change_row', $changes));
     $context['haschanges'] = !empty($changes);
 }
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('recentchanges', 'tool_le_block_sorteur'));
-echo $OUTPUT->render_from_template('tool_le_block_sorteur/changes', $context);
+echo $OUTPUT->heading(get_string('recentchanges', 'tool_le_block_busteur'));
+echo $OUTPUT->render_from_template('tool_le_block_busteur/changes', $context);
 echo $OUTPUT->footer();

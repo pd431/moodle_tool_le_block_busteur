@@ -17,7 +17,7 @@
 /**
  * The block list: one row per distinct block on the site.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,9 +25,9 @@
 require_once(__DIR__ . '/../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
-use tool_le_block_sorteur\local\actions;
-use tool_le_block_sorteur\local\repository;
-use tool_le_block_sorteur\output\preview;
+use tool_le_block_busteur\local\actions;
+use tool_le_block_busteur\local\repository;
+use tool_le_block_busteur\output\preview;
 
 $blockname = optional_param('blockname', '', PARAM_PLUGIN);
 $sort = optional_param('sort', 'copies', PARAM_ALPHA);
@@ -39,18 +39,18 @@ if (!array_key_exists($sort, repository::SORTS)) {
 }
 $asc = $dir === 'asc';
 
-admin_externalpage_setup('tool_le_block_sorteur_list');
-$baseurl = new moodle_url('/admin/tool/le_block_sorteur/index.php', ['blockname' => $blockname, 'sort' => $sort,
+admin_externalpage_setup('tool_le_block_busteur_list');
+$baseurl = new moodle_url('/admin/tool/le_block_busteur/index.php', ['blockname' => $blockname, 'sort' => $sort,
     'dir' => $asc ? 'asc' : 'desc']);
 $PAGE->set_url($baseurl, ['page' => $page]);
 
 if (optional_param('rebuild', false, PARAM_BOOL) && confirm_sesskey()) {
-    \core\task\manager::queue_adhoc_task(new \tool_le_block_sorteur\task\rebuild_index(), true);
-    redirect($baseurl, get_string('rebuildqueued', 'tool_le_block_sorteur'), null, \core\output\notification::NOTIFY_INFO);
+    \core\task\manager::queue_adhoc_task(new \tool_le_block_busteur\task\rebuild_index(), true);
+    redirect($baseurl, get_string('rebuildqueued', 'tool_le_block_busteur'), null, \core\output\notification::NOTIFY_INFO);
 }
 
 $repository = new repository();
-$lastbuilt = get_config('tool_le_block_sorteur', 'lastbuilt');
+$lastbuilt = get_config('tool_le_block_busteur', 'lastbuilt');
 $total = $repository->count($blockname);
 $rows = [];
 foreach ($repository->page($blockname, $sort, $asc, $page, $perpage) as $group) {
@@ -67,14 +67,14 @@ foreach ($repository->page($blockname, $sort, $asc, $page, $perpage) as $group) 
         'viacategory' => (int) $group->viacategory,
         'courses' => (int) $group->courses,
         'canedit' => $group->blockname === 'html' && $instance,
-        'editurl' => (new moodle_url('/admin/tool/le_block_sorteur/edit.php', ['fp' => $group->fingerprint]))->out(false),
+        'editurl' => (new moodle_url('/admin/tool/le_block_busteur/edit.php', ['fp' => $group->fingerprint]))->out(false),
         'deleteurl' => (new moodle_url(
-            '/admin/tool/le_block_sorteur/confirm.php',
+            '/admin/tool/le_block_busteur/confirm.php',
             ['fingerprints[]' => $group->fingerprint]
         ))->out(false),
         'label' => get_string(
             'selectrow',
-            'tool_le_block_sorteur',
+            'tool_le_block_busteur',
             $preview['title'] !== '' ? $preview['title'] : repository::type_name($group->blockname)
         ),
     ];
@@ -86,7 +86,7 @@ foreach (['copies', 'viacategory', 'courses'] as $key) {
     $nextdir = ($issorted && !$asc) ? 'asc' : 'desc';
     $columns[] = [
         'url' => (new moodle_url($baseurl, ['sort' => $key, 'dir' => $nextdir]))->out(false),
-        'label' => get_string('col_' . $key, 'tool_le_block_sorteur'),
+        'label' => get_string('col_' . $key, 'tool_le_block_busteur'),
         'sorted' => $issorted,
         'asc' => $issorted && $asc,
         'desc' => $issorted && !$asc,
@@ -101,9 +101,9 @@ foreach ($repository->block_types() as $name => $label) {
 $context = [
     'lastbuilt' => $lastbuilt ? userdate($lastbuilt) : false,
     'sesskey' => sesskey(),
-    'rebuildurl' => (new moodle_url('/admin/tool/le_block_sorteur/index.php'))->out(false),
-    'filterurl' => (new moodle_url('/admin/tool/le_block_sorteur/index.php'))->out(false),
-    'confirmurl' => (new moodle_url('/admin/tool/le_block_sorteur/confirm.php'))->out(false),
+    'rebuildurl' => (new moodle_url('/admin/tool/le_block_busteur/index.php'))->out(false),
+    'filterurl' => (new moodle_url('/admin/tool/le_block_busteur/index.php'))->out(false),
+    'confirmurl' => (new moodle_url('/admin/tool/le_block_busteur/confirm.php'))->out(false),
     'types' => $types,
     'blockname' => $blockname,
     'sort' => $sort,
@@ -115,8 +115,8 @@ $context = [
     'pagingbar' => $OUTPUT->paging_bar($total, $page, $perpage, $baseurl),
 ];
 
-$PAGE->requires->js_call_amd('tool_le_block_sorteur/selection', 'init', ['#tool-le-block-sorteur-form', $total]);
+$PAGE->requires->js_call_amd('tool_le_block_busteur/selection', 'init', ['#tool-le-block-busteur-form', $total]);
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('blocklist', 'tool_le_block_sorteur'));
-echo $OUTPUT->render_from_template('tool_le_block_sorteur/block_list', $context);
+echo $OUTPUT->heading(get_string('blocklist', 'tool_le_block_busteur'));
+echo $OUTPUT->render_from_template('tool_le_block_busteur/block_list', $context);
 echo $OUTPUT->footer();

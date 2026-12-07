@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace tool_le_block_sorteur\task;
+namespace tool_le_block_busteur\task;
 
 /**
  * "Rebuild now" from the block list page.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -28,7 +28,7 @@ class rebuild_index extends \core\task\adhoc_task {
      * Rebuild every row.
      */
     public function execute() {
-        $count = (new \tool_le_block_sorteur\local\indexer())->build(true);
+        $count = (new \tool_le_block_busteur\local\indexer())->build(true);
         mtrace("Indexed $count blocks.");
     }
 }

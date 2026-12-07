@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace tool_le_block_sorteur\local;
+namespace tool_le_block_busteur\local;
 
 /**
  * Which blocks the list covers, and which courses each one shows on (DECISIONS.md D4, D16).
@@ -25,7 +25,7 @@ namespace tool_le_block_sorteur\local;
  *   every course below it: that is its "Via category" count.
  * - A block hidden on its own page counts as a copy but not toward courses.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

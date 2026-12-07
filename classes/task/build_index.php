@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace tool_le_block_sorteur\task;
+namespace tool_le_block_busteur\task;
 
 /**
  * Nightly rebuild of the block list (DECISIONS.md D9).
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -30,7 +30,7 @@ class build_index extends \core\task\scheduled_task {
      * @return string
      */
     public function get_name() {
-        return get_string('task_build_index', 'tool_le_block_sorteur');
+        return get_string('task_build_index', 'tool_le_block_busteur');
     }
 
     /**
@@ -38,7 +38,7 @@ class build_index extends \core\task\scheduled_task {
      * incremental run would miss it.
      */
     public function execute() {
-        $count = (new \tool_le_block_sorteur\local\indexer())->build(true);
+        $count = (new \tool_le_block_busteur\local\indexer())->build(true);
         mtrace("Indexed $count blocks.");
     }
 }

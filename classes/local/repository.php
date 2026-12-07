@@ -14,12 +14,12 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace tool_le_block_sorteur\local;
+namespace tool_le_block_busteur\local;
 
 /**
  * Reads the block list from the index: one row per distinct block (DECISIONS.md D4, D16).
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -69,7 +69,7 @@ class repository {
                                COUNT(DISTINCT CASE WHEN i.visible = 1 AND i.courseid > 0 THEN i.courseid ELSE NULL END)
                                    AS direct,
                                MIN(i.blockinstanceid) AS sampleid, MAX(i.title) AS title
-                          FROM {tool_le_block_sorteur_idx} i
+                          FROM {tool_le_block_busteur_idx} i
                          WHERE $where
                       GROUP BY i.fingerprint) g
               ORDER BY $sortsql $dir, g.copies $dir, g.fingerprint ASC";
@@ -86,7 +86,7 @@ class repository {
         global $DB;
         [$where, $params] = self::filter_sql($blockname);
         return (int) $DB->count_records_sql(
-            "SELECT COUNT(DISTINCT i.fingerprint) FROM {tool_le_block_sorteur_idx} i WHERE $where",
+            "SELECT COUNT(DISTINCT i.fingerprint) FROM {tool_le_block_busteur_idx} i WHERE $where",
             $params
         );
     }
@@ -98,7 +98,7 @@ class repository {
      */
     public function block_types(): array {
         global $DB;
-        $names = $DB->get_fieldset_sql('SELECT DISTINCT blockname FROM {tool_le_block_sorteur_idx}');
+        $names = $DB->get_fieldset_sql('SELECT DISTINCT blockname FROM {tool_le_block_busteur_idx}');
         $menu = [];
         foreach ($names as $name) {
             $menu[$name] = self::type_name($name);
@@ -131,10 +131,10 @@ class repository {
         $totals = $DB->get_record_sql("SELECT COUNT(DISTINCT i.fingerprint) AS blocks, COUNT(1) AS copies,
                     COUNT(DISTINCT CASE WHEN i.courseid > 0 THEN i.courseid ELSE NULL END) AS direct,
                     SUM(i.reach) AS viacategory
-               FROM {tool_le_block_sorteur_idx} i WHERE $where", $params);
+               FROM {tool_le_block_busteur_idx} i WHERE $where", $params);
         $totals->courses = (int) $totals->direct + (int) $totals->viacategory;
         $totals->courselist = $DB->get_records_sql_menu("SELECT DISTINCT c.id, c.fullname
-               FROM {tool_le_block_sorteur_idx} i JOIN {course} c ON c.id = i.courseid
+               FROM {tool_le_block_busteur_idx} i JOIN {course} c ON c.id = i.courseid
               WHERE $where ORDER BY c.fullname", $params, 0, 50);
         return $totals;
     }

@@ -17,7 +17,7 @@
 /**
  * Confirm, then delete every copy of the selected blocks (DECISIONS.md D7, D14, D15).
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,24 +25,24 @@
 require_once(__DIR__ . '/../../../config.php');
 require_once($CFG->libdir . '/adminlib.php');
 
-use tool_le_block_sorteur\local\actions;
-use tool_le_block_sorteur\local\repository;
+use tool_le_block_busteur\local\actions;
+use tool_le_block_busteur\local\repository;
 
 $fingerprints = optional_param_array('fingerprints', [], PARAM_ALPHANUM);
 $allmatching = optional_param('allmatching', 0, PARAM_BOOL);
 $blockname = optional_param('blockname', '', PARAM_PLUGIN);
 $confirm = optional_param('confirm', 0, PARAM_BOOL);
 
-admin_externalpage_setup('tool_le_block_sorteur_list');
-$PAGE->set_url(new moodle_url('/admin/tool/le_block_sorteur/confirm.php'));
-$listurl = new moodle_url('/admin/tool/le_block_sorteur/index.php', ['blockname' => $blockname]);
+admin_externalpage_setup('tool_le_block_busteur_list');
+$PAGE->set_url(new moodle_url('/admin/tool/le_block_busteur/confirm.php'));
+$listurl = new moodle_url('/admin/tool/le_block_busteur/index.php', ['blockname' => $blockname]);
 
 $selection = $allmatching ? ['blockname' => $blockname] : ['fingerprints' => $fingerprints];
 $totals = (new repository())->totals($selection);
 if ((int) $totals->copies === 0) {
     redirect(
         $listurl,
-        get_string('nothingselected', 'tool_le_block_sorteur'),
+        get_string('nothingselected', 'tool_le_block_busteur'),
         null,
         \core\output\notification::NOTIFY_WARNING
     );
@@ -50,13 +50,13 @@ if ((int) $totals->copies === 0) {
 
 if ($confirm && confirm_sesskey()) {
     $a = (object) ['copies' => (int) $totals->copies, 'courses' => (int) $totals->courses];
-    $changeid = actions::create_delete($selection, get_string('description_delete', 'tool_le_block_sorteur', $a));
+    $changeid = actions::create_delete($selection, get_string('description_delete', 'tool_le_block_busteur', $a));
     $ran = actions::run_or_queue($changeid);
-    $url = new moodle_url('/admin/tool/le_block_sorteur/changes.php', ['id' => $changeid]);
+    $url = new moodle_url('/admin/tool/le_block_busteur/changes.php', ['id' => $changeid]);
     if ($ran) {
         redirect($url);
     }
-    redirect($url, get_string('queued', 'tool_le_block_sorteur', $a->copies), null, \core\output\notification::NOTIFY_INFO);
+    redirect($url, get_string('queued', 'tool_le_block_busteur', $a->copies), null, \core\output\notification::NOTIFY_INFO);
 }
 
 // Whole block type: say so plainly (D14).
@@ -64,11 +64,11 @@ $wholetypes = [];
 if ($fingerprints && !$allmatching) {
     [$insql, $params] = $DB->get_in_or_equal($fingerprints, SQL_PARAMS_NAMED);
     $names = $DB->get_fieldset_sql(
-        "SELECT DISTINCT blockname FROM {tool_le_block_sorteur_idx} WHERE fingerprint $insql",
+        "SELECT DISTINCT blockname FROM {tool_le_block_busteur_idx} WHERE fingerprint $insql",
         $params
     );
     foreach ($names as $name) {
-        $others = $DB->count_records_sql("SELECT COUNT(1) FROM {tool_le_block_sorteur_idx}
+        $others = $DB->count_records_sql("SELECT COUNT(1) FROM {tool_le_block_busteur_idx}
                                           WHERE blockname = :name AND NOT fingerprint $insql", $params + ['name' => $name]);
         if ($others === 0) {
             $wholetypes[] = repository::type_name($name);
@@ -88,12 +88,12 @@ if (!$allmatching) {
 }
 $a = (object) ['copies' => (int) $totals->copies, 'courses' => (int) $totals->courses];
 $context = [
-    'question' => get_string('confirmdelete', 'tool_le_block_sorteur', $a),
-    'wholetypes' => $allmatching && $blockname === '' ? [['message' => get_string('wholesite', 'tool_le_block_sorteur')]] :
-        array_map(fn($t) => ['message' => get_string('wholetype', 'tool_le_block_sorteur', $t)], $wholetypes),
+    'question' => get_string('confirmdelete', 'tool_le_block_busteur', $a),
+    'wholetypes' => $allmatching && $blockname === '' ? [['message' => get_string('wholesite', 'tool_le_block_busteur')]] :
+        array_map(fn($t) => ['message' => get_string('wholetype', 'tool_le_block_busteur', $t)], $wholetypes),
     'courses' => $courses,
     'more' => max(0, (int) $totals->direct - count($courses)),
-    'undonote' => get_string('undonote', 'tool_le_block_sorteur'),
+    'undonote' => get_string('undonote', 'tool_le_block_busteur'),
     'backgroundnote' => $totals->copies > actions::INLINE_LIMIT,
     'action' => $PAGE->url->out(false),
     'hidden' => $hidden,
@@ -101,6 +101,6 @@ $context = [
 ];
 
 echo $OUTPUT->header();
-echo $OUTPUT->heading(get_string('deleteheading', 'tool_le_block_sorteur'));
-echo $OUTPUT->render_from_template('tool_le_block_sorteur/confirm', $context);
+echo $OUTPUT->heading(get_string('deleteheading', 'tool_le_block_busteur'));
+echo $OUTPUT->render_from_template('tool_le_block_busteur/confirm', $context);
 echo $OUTPUT->footer();

@@ -17,7 +17,7 @@
 /**
  * Behat steps for the block list.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -29,18 +29,18 @@ require_once(__DIR__ . '/../../../../../lib/behat/behat_base.php');
 /**
  * Behat steps for the block list.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class behat_tool_le_block_sorteur extends behat_base {
+class behat_tool_le_block_busteur extends behat_base {
     /**
      * Build the block list now, as the nightly task does.
      *
      * @Given the block list is up to date
      */
     public function the_block_list_is_up_to_date(): void {
-        (new \tool_le_block_sorteur\local\indexer())->build(true);
+        (new \tool_le_block_busteur\local\indexer())->build(true);
     }
 
     /**
@@ -56,7 +56,7 @@ class behat_tool_le_block_sorteur extends behat_base {
         $course = $DB->get_record('course', ['shortname' => $shortname], '*', MUST_EXIST);
         $context = context_course::instance($course->id);
         foreach ($DB->get_records('block_instances', ['blockname' => 'html', 'parentcontextid' => $context->id]) as $block) {
-            $config = \tool_le_block_sorteur\local\fingerprint::decode_config($block->configdata);
+            $config = \tool_le_block_busteur\local\fingerprint::decode_config($block->configdata);
             if ($config && ($config->title ?? '') === $title) {
                 $config->text = $text;
                 $DB->set_field('block_instances', 'configdata', base64_encode(serialize($config)), ['id' => $block->id]);

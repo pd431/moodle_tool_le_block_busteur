@@ -14,30 +14,30 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace tool_le_block_sorteur;
+namespace tool_le_block_busteur;
 
-use tool_le_block_sorteur\local\actions;
-use tool_le_block_sorteur\local\fingerprint;
-use tool_le_block_sorteur\local\indexer;
+use tool_le_block_busteur\local\actions;
+use tool_le_block_busteur\local\fingerprint;
+use tool_le_block_busteur\local\indexer;
 
 /**
  * Delete, edit and undo (DECISIONS.md D6 to D10, D13).
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_le_block_sorteur\local\actions
- * @covers     \tool_le_block_sorteur\local\snapshot
+ * @covers     \tool_le_block_busteur\local\actions
+ * @covers     \tool_le_block_busteur\local\snapshot
  */
 final class actions_test extends \advanced_testcase {
-    /** @var \tool_le_block_sorteur_generator */
+    /** @var \tool_le_block_busteur_generator */
     private $gen;
 
     protected function setUp(): void {
         parent::setUp();
         $this->resetAfterTest();
         $this->setAdminUser();
-        $this->gen = $this->getDataGenerator()->get_plugin_generator('tool_le_block_sorteur');
+        $this->gen = $this->getDataGenerator()->get_plugin_generator('tool_le_block_busteur');
     }
 
     /**
@@ -88,7 +88,7 @@ final class actions_test extends \advanced_testcase {
         $this->assertEquals(2, actions::counts($changeid)[actions::DONE]);
         $this->assertCount(2, $events);
         $this->assertEquals(\context_course::instance($c1->id)->id, reset($events)->contextid, 'Logged on the course');
-        $this->assertEquals(0, $DB->count_records('tool_le_block_sorteur_idx', ['fingerprint' => $fp]));
+        $this->assertEquals(0, $DB->count_records('tool_le_block_busteur_idx', ['fingerprint' => $fp]));
 
         actions::run_or_queue($changeid, true);
         $restored = $DB->get_records('block_instances', ['blockname' => 'html', 'parentcontextid' =>
@@ -102,8 +102,8 @@ final class actions_test extends \advanced_testcase {
             $DB->get_field('block_positions', 'visible', ['blockinstanceid' => $restored->id]),
             'Still hidden on its page'
         );
-        $this->assertEquals(2, $DB->count_records('tool_le_block_sorteur_idx', ['fingerprint' => $fp]));
-        $this->assertEquals('undone', $DB->get_field('tool_le_block_sorteur_chg', 'state', ['id' => $changeid]));
+        $this->assertEquals(2, $DB->count_records('tool_le_block_busteur_idx', ['fingerprint' => $fp]));
+        $this->assertEquals('undone', $DB->get_field('tool_le_block_busteur_chg', 'state', ['id' => $changeid]));
     }
 
     public function test_block_changed_after_the_list_was_built_is_skipped(): void {
@@ -126,7 +126,7 @@ final class actions_test extends \advanced_testcase {
         $this->assertEquals(1, $counts[actions::DONE]);
         $this->assertEquals(1, $counts[actions::SKIPPED]);
         $this->assertEquals('reason_changed', $DB->get_field(
-            'tool_le_block_sorteur_item',
+            'tool_le_block_busteur_item',
             'reason',
             ['changeid' => $changeid, 'blockinstanceid' => $b->id]
         ));
@@ -154,19 +154,19 @@ final class actions_test extends \advanced_testcase {
         (new indexer())->build();
         $changeid = actions::create_delete(['fingerprints' => [$this->fp($last->id)]], 'test');
         // A run that stopped part way: some items done, the rest pending.
-        $first = $DB->get_records('tool_le_block_sorteur_item', ['changeid' => $changeid], 'id', 'id, blockinstanceid', 0, 10);
+        $first = $DB->get_records('tool_le_block_busteur_item', ['changeid' => $changeid], 'id', 'id, blockinstanceid', 0, 10);
         foreach ($first as $item) {
             blocks_delete_instance($DB->get_record('block_instances', ['id' => $item->blockinstanceid]));
-            $DB->set_field('tool_le_block_sorteur_item', 'state', actions::DONE, ['id' => $item->id]);
+            $DB->set_field('tool_le_block_busteur_item', 'state', actions::DONE, ['id' => $item->id]);
         }
         $this->assertFalse(actions::run_or_queue($changeid));
-        $this->assertEquals('queued', $DB->get_field('tool_le_block_sorteur_chg', 'state', ['id' => $changeid]));
+        $this->assertEquals('queued', $DB->get_field('tool_le_block_busteur_chg', 'state', ['id' => $changeid]));
         $this->runAdhocTasks(task\process_change::class);
         $this->assertEquals(0, $DB->count_records('block_instances', ['blockname' => 'html']));
         $counts = actions::counts($changeid);
         $this->assertEquals(actions::INLINE_LIMIT + 5, $counts[actions::DONE]);
         $this->assertEquals(0, $counts[actions::SKIPPED]);
-        $this->assertEquals('done', $DB->get_field('tool_le_block_sorteur_chg', 'state', ['id' => $changeid]));
+        $this->assertEquals('done', $DB->get_field('tool_le_block_busteur_chg', 'state', ['id' => $changeid]));
     }
 
     public function test_edit_changes_every_copy_files_included_and_undo_reverts(): void {
@@ -193,7 +193,7 @@ final class actions_test extends \advanced_testcase {
         $this->assertNotSame($this->fp($target->id), $this->fp($other->id), 'Other blocks untouched');
         $this->assertEquals(
             3,
-            $DB->count_records('tool_le_block_sorteur_idx', ['fingerprint' => $this->fp($target->id)]),
+            $DB->count_records('tool_le_block_busteur_idx', ['fingerprint' => $this->fp($target->id)]),
             'Rows merge'
         );
 
@@ -220,11 +220,11 @@ final class actions_test extends \advanced_testcase {
         actions::run($changeid);
         $system = \context_system::instance();
         $fs = get_file_storage();
-        $this->assertNotEmpty($fs->get_area_files($system->id, 'tool_le_block_sorteur', 'snapshot', false, 'id', false));
-        $DB->set_field('tool_le_block_sorteur_chg', 'timecreated', time() - 31 * DAYSECS, ['id' => $changeid]);
+        $this->assertNotEmpty($fs->get_area_files($system->id, 'tool_le_block_busteur', 'snapshot', false, 'id', false));
+        $DB->set_field('tool_le_block_busteur_chg', 'timecreated', time() - 31 * DAYSECS, ['id' => $changeid]);
         $this->expectOutputRegex('/Removed 1/');
         (new task\cleanup())->execute();
-        $this->assertFalse($DB->record_exists('tool_le_block_sorteur_chg', ['id' => $changeid]));
-        $this->assertEmpty($fs->get_area_files($system->id, 'tool_le_block_sorteur', 'snapshot', false, 'id', false));
+        $this->assertFalse($DB->record_exists('tool_le_block_busteur_chg', ['id' => $changeid]));
+        $this->assertEmpty($fs->get_area_files($system->id, 'tool_le_block_busteur', 'snapshot', false, 'id', false));
     }
 }

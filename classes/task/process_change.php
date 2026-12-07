@@ -14,16 +14,16 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace tool_le_block_sorteur\task;
+namespace tool_le_block_busteur\task;
 
-use tool_le_block_sorteur\local\actions;
+use tool_le_block_busteur\local\actions;
 
 /**
  * Runs a large edit, delete or undo in the background (DECISIONS.md D10, D13).
  *
  * If it stops part way, the task is retried and carries on with the items still pending.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */

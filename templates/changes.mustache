@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
-    @template tool_le_block_sorteur/changes
+    @template tool_le_block_busteur/changes
 
     Recent changes from the block list, or one change with its skipped and failed blocks.
 
@@ -27,7 +27,7 @@
             "state": "Done", "result": "Deleted 4 copies. Skipped 0. Failed 0.", "url": "#", "canundo": true}]
     }
 }}
-<div class="tool-le-block-sorteur-changes">
+<div class="tool-le-block-busteur-changes">
     {{#change}}
     <p class="lead">{{result}}</p>
     <p>{{description}} &middot; {{user}} &middot; {{time}} &middot; {{state}}</p>
@@ -35,7 +35,7 @@
     <form method="post" action="{{action}}" class="mb-3">
         <input type="hidden" name="sesskey" value="{{sesskey}}">
         <input type="hidden" name="undo" value="{{id}}">
-        <button type="submit" class="btn btn-secondary">{{#str}} undo, tool_le_block_sorteur {{/str}}</button>
+        <button type="submit" class="btn btn-secondary">{{#str}} undo, tool_le_block_busteur {{/str}}</button>
     </form>
     {{/canundo}}
     {{/change}}
@@ -47,14 +47,14 @@
 
     {{#haschanges}}
     <table class="table table-sm generaltable" id="changes">
-        <caption class="sr-only visually-hidden">{{#str}} recentchanges, tool_le_block_sorteur {{/str}}</caption>
+        <caption class="sr-only visually-hidden">{{#str}} recentchanges, tool_le_block_busteur {{/str}}</caption>
         <thead>
             <tr>
                 <th scope="col">{{#str}} time {{/str}}</th>
                 <th scope="col">{{#str}} user {{/str}}</th>
-                <th scope="col">{{#str}} change, tool_le_block_sorteur {{/str}}</th>
-                <th scope="col">{{#str}} result, tool_le_block_sorteur {{/str}}</th>
-                <th scope="col"><span class="sr-only visually-hidden">{{#str}} col_actions, tool_le_block_sorteur {{/str}}</span></th>
+                <th scope="col">{{#str}} change, tool_le_block_busteur {{/str}}</th>
+                <th scope="col">{{#str}} result, tool_le_block_busteur {{/str}}</th>
+                <th scope="col"><span class="sr-only visually-hidden">{{#str}} col_actions, tool_le_block_busteur {{/str}}</span></th>
             </tr>
         </thead>
         <tbody>
@@ -69,7 +69,7 @@
                     <form method="post" action="{{action}}" class="mb-0">
                         <input type="hidden" name="sesskey" value="{{sesskey}}">
                         <input type="hidden" name="undo" value="{{id}}">
-                        <button type="submit" class="btn btn-sm btn-secondary">{{#str}} undo, tool_le_block_sorteur {{/str}}</button>
+                        <button type="submit" class="btn btn-sm btn-secondary">{{#str}} undo, tool_le_block_busteur {{/str}}</button>
                     </form>
                     {{/canundo}}
                 </td>
@@ -78,5 +78,5 @@
         </tbody>
     </table>
     {{/haschanges}}
-    {{^haschanges}}{{^change}}<p>{{#str}} nochanges, tool_le_block_sorteur {{/str}}</p>{{/change}}{{/haschanges}}
+    {{^haschanges}}{{^change}}<p>{{#str}} nochanges, tool_le_block_busteur {{/str}}</p>{{/change}}{{/haschanges}}
 </div>

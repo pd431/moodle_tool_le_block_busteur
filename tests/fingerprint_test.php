@@ -14,17 +14,17 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace tool_le_block_sorteur;
+namespace tool_le_block_busteur;
 
-use tool_le_block_sorteur\local\fingerprint;
+use tool_le_block_busteur\local\fingerprint;
 
 /**
  * What makes two blocks the same (DECISIONS.md D2, D3, D18).
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_le_block_sorteur\local\fingerprint
+ * @covers     \tool_le_block_busteur\local\fingerprint
  */
 final class fingerprint_test extends \advanced_testcase {
     /**
@@ -79,7 +79,7 @@ final class fingerprint_test extends \advanced_testcase {
     public function test_files_for_contexts_skips_directories_and_other_components(): void {
         $this->resetAfterTest();
         $course = $this->getDataGenerator()->create_course();
-        $generator = $this->getDataGenerator()->get_plugin_generator('tool_le_block_sorteur');
+        $generator = $this->getDataGenerator()->get_plugin_generator('tool_le_block_busteur');
         $block = $generator->create_html_block(['parentcontextid' => \context_course::instance($course->id)->id,
             'files' => ['logo.jpg' => 'LOGO']]);
         $context = \context_block::instance($block->id);

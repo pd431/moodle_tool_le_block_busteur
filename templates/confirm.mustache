@@ -15,7 +15,7 @@
     along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 }}
 {{!
-    @template tool_le_block_sorteur/confirm
+    @template tool_le_block_busteur/confirm
 
     Confirm a delete from the block list.
 
@@ -32,7 +32,7 @@
         "cancelurl": "#"
     }
 }}
-<div class="tool-le-block-sorteur-confirm">
+<div class="tool-le-block-busteur-confirm">
     <p class="lead">{{question}}</p>
     {{#wholetypes}}
     <div class="alert alert-warning">{{message}}</div>
@@ -42,9 +42,9 @@
         {{#courses}}<li>{{name}}</li>{{/courses}}
     </ul>
     {{/courses.0}}
-    {{#more}}<p>{{#str}} andmore, tool_le_block_sorteur, {{more}} {{/str}}</p>{{/more}}
+    {{#more}}<p>{{#str}} andmore, tool_le_block_busteur, {{more}} {{/str}}</p>{{/more}}
     <p>{{undonote}}</p>
-    {{#backgroundnote}}<p>{{#str}} backgroundnote, tool_le_block_sorteur {{/str}}</p>{{/backgroundnote}}
+    {{#backgroundnote}}<p>{{#str}} backgroundnote, tool_le_block_busteur {{/str}}</p>{{/backgroundnote}}
     <form method="post" action="{{action}}" class="d-flex">
         {{#hidden}}<input type="hidden" name="{{name}}" value="{{value}}">{{/hidden}}
         <button type="submit" class="btn btn-danger mr-2 me-2">{{#str}} delete {{/str}}</button>

@@ -1,4 +1,4 @@
-@tool @tool_le_block_sorteur
+@tool @tool_le_block_busteur
 Feature: Delete every copy of selected blocks, and undo it
   In order to clean up blocks across the site in one go
   As a site administrator
@@ -13,7 +13,7 @@ Feature: Delete every copy of selected blocks, and undo it
       | Biology   | BIO       | SCI      |
       | Chemistry | CHEM      | SCI      |
       | History   | HIST      | SCI      |
-    And the following "tool_le_block_sorteur > html blocks" exist:
+    And the following "tool_le_block_busteur > html blocks" exist:
       | title   | text              | contextlevel | reference |
       | Support | <p>Ring x5555</p> | Course       | BIO       |
       | Support | <p>Ring x5555</p> | Course       | BIO       |

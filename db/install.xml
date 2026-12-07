@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
-<XMLDB PATH="admin/tool/le_block_sorteur/db" VERSION="20261207" COMMENT="XMLDB file for tool_le_block_sorteur"
+<XMLDB PATH="admin/tool/le_block_busteur/db" VERSION="20261207" COMMENT="XMLDB file for tool_le_block_busteur"
     xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
     xsi:noNamespaceSchemaLocation="../../../../lib/xmldb/xmldb.xsd"
 >
   <TABLES>
-    <TABLE NAME="tool_le_block_sorteur_idx" COMMENT="One row per block instance: its fingerprint and where it shows. Rebuilt by the build_index task.">
+    <TABLE NAME="tool_le_block_busteur_idx" COMMENT="One row per block instance: its fingerprint and where it shows. Rebuilt by the build_index task.">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="blockinstanceid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
@@ -27,7 +27,7 @@
         <INDEX NAME="blockname" UNIQUE="false" FIELDS="blockname"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="tool_le_block_sorteur_chg" COMMENT="One edit or delete started from the block list, so it can be followed and undone.">
+    <TABLE NAME="tool_le_block_busteur_chg" COMMENT="One edit or delete started from the block list, so it can be followed and undone.">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="userid" TYPE="int" LENGTH="10" NOTNULL="true" DEFAULT="0" SEQUENCE="false"/>
@@ -47,7 +47,7 @@
         <INDEX NAME="timecreated" UNIQUE="false" FIELDS="timecreated"/>
       </INDEXES>
     </TABLE>
-    <TABLE NAME="tool_le_block_sorteur_item" COMMENT="One block instance touched by a change, with a copy of the block as it was, for undo.">
+    <TABLE NAME="tool_le_block_busteur_item" COMMENT="One block instance touched by a change, with a copy of the block as it was, for undo.">
       <FIELDS>
         <FIELD NAME="id" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="true"/>
         <FIELD NAME="changeid" TYPE="int" LENGTH="10" NOTNULL="true" SEQUENCE="false"/>
@@ -72,7 +72,7 @@
       </FIELDS>
       <KEYS>
         <KEY NAME="primary" TYPE="primary" FIELDS="id"/>
-        <KEY NAME="changeid" TYPE="foreign" FIELDS="changeid" REFTABLE="tool_le_block_sorteur_chg" REFFIELDS="id"/>
+        <KEY NAME="changeid" TYPE="foreign" FIELDS="changeid" REFTABLE="tool_le_block_busteur_chg" REFFIELDS="id"/>
       </KEYS>
       <INDEXES>
         <INDEX NAME="changestate" UNIQUE="false" FIELDS="changeid, state"/>

@@ -1,4 +1,4 @@
-# Block sorteur (tool_le_block_sorteur)
+# Block busteur (tool_le_block_busteur)
 
 One list of every distinct block on a Moodle site, to clean up blocks that course imports and rollovers have
 copied everywhere.
@@ -30,12 +30,12 @@ extra space makes a new row.
 
 - Moodle 4.5 LTS to 5.3. One codebase; CI runs 4.5 and 5.3 on PostgreSQL and MariaDB.
 - Cron must run: the list is rebuilt nightly (02:30) by a scheduled task, or on demand with **Rebuild now**.
-- Capability `tool/le_block_sorteur:manage` (system context). No role has it by default: site admins only until
+- Capability `tool/le_block_busteur:manage` (system context). No role has it by default: site admins only until
   granted.
 
 ## Install
 
-Unzip into `admin/tool/le_block_sorteur` (on 5.1 and later, `public/admin/tool/le_block_sorteur`), visit
+Unzip into `admin/tool/le_block_busteur` (on 5.1 and later, `public/admin/tool/le_block_busteur`), visit
 Site administration > Notifications, then press **Rebuild now** on the Block list and wait for cron.
 
 ## Before deleting at scale

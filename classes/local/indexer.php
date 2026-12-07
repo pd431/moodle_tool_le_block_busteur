@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace tool_le_block_sorteur\local;
+namespace tool_le_block_busteur\local;
 
 /**
  * Builds the fingerprint index the block list reads (DECISIONS.md D9).
@@ -22,7 +22,7 @@ namespace tool_le_block_sorteur\local;
  * Decoding every block's settings on page load would be too slow on a large site, and the database
  * can't group the raw configdata reliably, so a task writes one index row per block instance.
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -73,8 +73,8 @@ class indexer {
             }
         }
         // Anything not seen in this run is gone, or now out of scope (a user page).
-        $DB->delete_records_select('tool_le_block_sorteur_idx', 'timeindexed < :now', ['now' => $now]);
-        set_config('lastbuilt', $now, 'tool_le_block_sorteur');
+        $DB->delete_records_select('tool_le_block_busteur_idx', 'timeindexed < :now', ['now' => $now]);
+        set_config('lastbuilt', $now, 'tool_le_block_busteur');
         return $written;
     }
 
@@ -94,7 +94,7 @@ class indexer {
             $this->write_rows($rows, true, time());
             $gone = array_diff($chunk, array_keys($rows));
             if ($gone) {
-                $DB->delete_records_list('tool_le_block_sorteur_idx', 'blockinstanceid', $gone);
+                $DB->delete_records_list('tool_le_block_busteur_idx', 'blockinstanceid', $gone);
             }
         }
     }
@@ -114,7 +114,7 @@ class indexer {
         }
         [$insql, $params] = $DB->get_in_or_equal(array_keys($rows), SQL_PARAMS_NAMED);
         $existing = $DB->get_records_select(
-            'tool_le_block_sorteur_idx',
+            'tool_le_block_busteur_idx',
             "blockinstanceid $insql",
             $params,
             '',
@@ -133,7 +133,7 @@ class indexer {
         $untouched = array_diff(array_keys($existing), array_keys($todo));
         foreach (array_chunk($untouched, 1000) as $chunk) {
             [$usql, $uparams] = $DB->get_in_or_equal($chunk, SQL_PARAMS_NAMED);
-            $DB->set_field_select('tool_le_block_sorteur_idx', 'timeindexed', $now, "blockinstanceid $usql", $uparams);
+            $DB->set_field_select('tool_le_block_busteur_idx', 'timeindexed', $now, "blockinstanceid $usql", $uparams);
         }
         if (!$todo) {
             return 0;
@@ -169,9 +169,9 @@ class indexer {
             ];
             if (isset($existing[$row->id])) {
                 $record->id = $existing[$row->id]->id;
-                $DB->update_record('tool_le_block_sorteur_idx', $record);
+                $DB->update_record('tool_le_block_busteur_idx', $record);
             } else {
-                $DB->insert_record('tool_le_block_sorteur_idx', $record);
+                $DB->insert_record('tool_le_block_busteur_idx', $record);
             }
         }
         return count($todo);

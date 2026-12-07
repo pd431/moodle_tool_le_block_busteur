@@ -14,7 +14,7 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace tool_le_block_sorteur\local;
+namespace tool_le_block_busteur\local;
 
 /**
  * Keeps a copy of a block before it is edited or deleted, and puts it back (DECISIONS.md D8).
@@ -23,13 +23,13 @@ namespace tool_le_block_sorteur\local;
  * its block_positions rows (on the change item) and its files (in this plugin's snapshot file area,
  * item id = change item id, path /<filearea>/<itemid><filepath>).
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class snapshot {
     /** Component of the plugin's own file areas. */
-    public const COMPONENT = 'tool_le_block_sorteur';
+    public const COMPONENT = 'tool_le_block_busteur';
 
     /**
      * Copy a block onto its change item, before changing it.
@@ -56,7 +56,7 @@ class snapshot {
             $positions[] = $position;
         }
         $item->positions = json_encode($positions);
-        $DB->update_record('tool_le_block_sorteur_item', $item);
+        $DB->update_record('tool_le_block_busteur_item', $item);
 
         $context = \context_block::instance($instance->id, IGNORE_MISSING);
         if (!$context) {
@@ -92,7 +92,7 @@ class snapshot {
     public static function restore_deleted(\stdClass $item): int {
         global $DB;
         if (!$DB->record_exists('context', ['id' => $item->parentcontextid])) {
-            throw new \moodle_exception('reason_pagegone', 'tool_le_block_sorteur');
+            throw new \moodle_exception('reason_pagegone', 'tool_le_block_busteur');
         }
         $record = (object) [
             'blockname' => $item->blockname,

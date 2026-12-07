@@ -14,29 +14,29 @@
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
 
-namespace tool_le_block_sorteur;
+namespace tool_le_block_busteur;
 
-use tool_le_block_sorteur\local\indexer;
-use tool_le_block_sorteur\local\repository;
+use tool_le_block_busteur\local\indexer;
+use tool_le_block_busteur\local\repository;
 
 /**
  * The block list: grouping and counting (DECISIONS.md D4, D9, D16).
  *
- * @package    tool_le_block_sorteur
+ * @package    tool_le_block_busteur
  * @copyright  2026 Pierre Camaly de Brosses - University of Exeter
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \tool_le_block_sorteur\local\indexer
- * @covers     \tool_le_block_sorteur\local\repository
- * @covers     \tool_le_block_sorteur\local\scope
+ * @covers     \tool_le_block_busteur\local\indexer
+ * @covers     \tool_le_block_busteur\local\repository
+ * @covers     \tool_le_block_busteur\local\scope
  */
 final class indexer_test extends \advanced_testcase {
-    /** @var \tool_le_block_sorteur_generator */
+    /** @var \tool_le_block_busteur_generator */
     private $gen;
 
     protected function setUp(): void {
         parent::setUp();
         $this->resetAfterTest();
-        $this->gen = $this->getDataGenerator()->get_plugin_generator('tool_le_block_sorteur');
+        $this->gen = $this->getDataGenerator()->get_plugin_generator('tool_le_block_busteur');
     }
 
     /**
@@ -182,8 +182,8 @@ final class indexer_test extends \advanced_testcase {
             'timemodified' => time() + 1]);
         $this->waitForSecond();
         (new indexer())->build();
-        $this->assertEquals(1, $DB->count_records('tool_le_block_sorteur_idx', ['blockname' => 'html']));
+        $this->assertEquals(1, $DB->count_records('tool_le_block_busteur_idx', ['blockname' => 'html']));
         $this->assertEquals(1, $this->row_for('<p>b</p>')->copies);
-        $this->assertNotEmpty(get_config('tool_le_block_sorteur', 'lastbuilt'));
+        $this->assertNotEmpty(get_config('tool_le_block_busteur', 'lastbuilt'));
     }
 }
