@@ -1,0 +1,82 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_le_block_sorteur/changes
+
+    Recent changes from the block list, or one change with its skipped and failed blocks.
+
+    Example context (json):
+    {
+        "sesskey": "abc", "action": "#",
+        "haschanges": true,
+        "changes": [{"id": 1, "time": "7 December 2026", "user": "Admin User", "description": "Delete 4 copies in 2 courses",
+            "state": "Done", "result": "Deleted 4 copies. Skipped 0. Failed 0.", "url": "#", "canundo": true}]
+    }
+}}
+<div class="tool-le-block-sorteur-changes">
+    {{#change}}
+    <p class="lead">{{result}}</p>
+    <p>{{description}} &middot; {{user}} &middot; {{time}} &middot; {{state}}</p>
+    {{#canundo}}
+    <form method="post" action="{{action}}" class="mb-3">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="undo" value="{{id}}">
+        <button type="submit" class="btn btn-secondary">{{#str}} undo, tool_le_block_sorteur {{/str}}</button>
+    </form>
+    {{/canundo}}
+    {{/change}}
+    {{#hasproblems}}
+    <ul>
+        {{#problems}}<li>{{text}}</li>{{/problems}}
+    </ul>
+    {{/hasproblems}}
+
+    {{#haschanges}}
+    <table class="table table-sm generaltable" id="changes">
+        <caption class="sr-only visually-hidden">{{#str}} recentchanges, tool_le_block_sorteur {{/str}}</caption>
+        <thead>
+            <tr>
+                <th scope="col">{{#str}} time {{/str}}</th>
+                <th scope="col">{{#str}} user {{/str}}</th>
+                <th scope="col">{{#str}} change, tool_le_block_sorteur {{/str}}</th>
+                <th scope="col">{{#str}} result, tool_le_block_sorteur {{/str}}</th>
+                <th scope="col"><span class="sr-only visually-hidden">{{#str}} col_actions, tool_le_block_sorteur {{/str}}</span></th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#changes}}
+            <tr>
+                <td><a href="{{url}}">{{time}}</a></td>
+                <td>{{user}}</td>
+                <td>{{description}}</td>
+                <td>{{result}}</td>
+                <td>
+                    {{#canundo}}
+                    <form method="post" action="{{action}}" class="mb-0">
+                        <input type="hidden" name="sesskey" value="{{sesskey}}">
+                        <input type="hidden" name="undo" value="{{id}}">
+                        <button type="submit" class="btn btn-sm btn-secondary">{{#str}} undo, tool_le_block_sorteur {{/str}}</button>
+                    </form>
+                    {{/canundo}}
+                </td>
+            </tr>
+            {{/changes}}
+        </tbody>
+    </table>
+    {{/haschanges}}
+    {{^haschanges}}{{^change}}<p>{{#str}} nochanges, tool_le_block_sorteur {{/str}}</p>{{/change}}{{/haschanges}}
+</div>
