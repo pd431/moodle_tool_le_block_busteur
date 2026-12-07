@@ -29,7 +29,6 @@ namespace tool_le_block_sorteur\event;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class block_restored extends \core\event\base {
-
     /**
      * Init.
      */

@@ -24,9 +24,8 @@ namespace tool_le_block_sorteur\task;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class cleanup extends \core\task\scheduled_task {
-
     /** Days a change can be undone. */
-    const KEEP_DAYS = 30;
+    public const KEEP_DAYS = 30;
 
     /**
      * Name.
@@ -43,8 +42,13 @@ class cleanup extends \core\task\scheduled_task {
     public function execute() {
         global $DB;
         $cutoff = time() - self::KEEP_DAYS * DAYSECS;
-        $changes = $DB->get_records_select('tool_le_block_sorteur_chg',
-            "timecreated < :cutoff AND state IN ('done', 'undone')", ['cutoff' => $cutoff], '', 'id');
+        $changes = $DB->get_records_select(
+            'tool_le_block_sorteur_chg',
+            "timecreated < :cutoff AND state IN ('done', 'undone')",
+            ['cutoff' => $cutoff],
+            '',
+            'id'
+        );
         foreach ($changes as $change) {
             \tool_le_block_sorteur\local\actions::forget((int) $change->id);
         }

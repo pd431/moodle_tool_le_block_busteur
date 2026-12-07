@@ -56,8 +56,15 @@ if ($data = $form->get_data()) {
 $config = fingerprint::decode_config($sample->configdata) ?? new stdClass();
 $blockcontext = context_block::instance($sample->id);
 $draftid = file_get_submitted_draft_itemid('text');
-$text = file_prepare_draft_area($draftid, $blockcontext->id, 'block_html', 'content', 0, actions::editor_options(),
-    $config->text ?? '');
+$text = file_prepare_draft_area(
+    $draftid,
+    $blockcontext->id,
+    'block_html',
+    'content',
+    0,
+    actions::editor_options(),
+    $config->text ?? ''
+);
 $form->set_data([
     'fp' => $fp,
     'title' => $config->title ?? '',

@@ -25,12 +25,16 @@
 defined('MOODLE_INTERNAL') || die();
 
 if ($hassiteconfig || has_capability('tool/le_block_sorteur:manage', context_system::instance())) {
-    $ADMIN->add('reports', new admin_externalpage('tool_le_block_sorteur_list',
+    $ADMIN->add('reports', new admin_externalpage(
+        'tool_le_block_sorteur_list',
         new lang_string('blocklist', 'tool_le_block_sorteur'),
         new moodle_url('/admin/tool/le_block_sorteur/index.php'),
-        'tool/le_block_sorteur:manage'));
-    $ADMIN->add('reports', new admin_externalpage('tool_le_block_sorteur_changes',
+        'tool/le_block_sorteur:manage'
+    ));
+    $ADMIN->add('reports', new admin_externalpage(
+        'tool_le_block_sorteur_changes',
         new lang_string('recentchanges', 'tool_le_block_sorteur'),
         new moodle_url('/admin/tool/le_block_sorteur/changes.php'),
-        'tool/le_block_sorteur:manage'));
+        'tool/le_block_sorteur:manage'
+    ));
 }

@@ -25,7 +25,6 @@ namespace tool_le_block_sorteur;
  * @coversNothing
  */
 final class access_test extends \advanced_testcase {
-
     public function test_only_admins_until_granted(): void {
         global $DB;
         $this->resetAfterTest();

@@ -29,25 +29,24 @@ namespace tool_le_block_sorteur\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class actions {
-
     /** Item states. */
-    const PENDING = 0;
+    public const PENDING = 0;
     /** Item changed. */
-    const DONE = 1;
+    public const DONE = 1;
     /** Item left alone: gone or changed since the list was built. */
-    const SKIPPED = 2;
+    public const SKIPPED = 2;
     /** Item failed with an error. */
-    const FAILED = 3;
+    public const FAILED = 3;
     /** Item put back by undo. */
-    const UNDONE = 4;
+    public const UNDONE = 4;
     /** Undo of the item failed or was skipped. */
-    const UNDOFAILED = 5;
+    public const UNDOFAILED = 5;
 
     /** Changes with more copies than this run in the background (D10). */
-    const INLINE_LIMIT = 100;
+    public const INLINE_LIMIT = 100;
 
     /** Items read per batch (D13). */
-    const BATCH = 1000;
+    public const BATCH = 1000;
 
     /**
      * Start a delete of every copy of the selected blocks.
@@ -77,11 +76,22 @@ class actions {
         $config = fingerprint::decode_config($sample->configdata) ?? new \stdClass();
         $config->title = $title;
         $config->format = (int) $text['format'];
-        $changeid = self::create('edit', ['fingerprints' => [$fingerprint]],
-            get_string('description_edit', 'tool_le_block_sorteur', format_string($title)), null);
+        $changeid = self::create(
+            'edit',
+            ['fingerprints' => [$fingerprint]],
+            get_string('description_edit', 'tool_le_block_sorteur', format_string($title)),
+            null
+        );
         // Stage the new files once in the plugin's own area; each copy gets them from there.
-        $config->text = file_save_draft_area_files((int) $text['itemid'], \context_system::instance()->id,
-            snapshot::COMPONENT, 'edit', $changeid, self::editor_options(), $text['text']);
+        $config->text = file_save_draft_area_files(
+            (int) $text['itemid'],
+            \context_system::instance()->id,
+            snapshot::COMPONENT,
+            'edit',
+            $changeid,
+            self::editor_options(),
+            $text['text']
+        );
         $DB->set_field('tool_le_block_sorteur_chg', 'newconfig', fingerprint::encode_config($config), ['id' => $changeid]);
         return $changeid;
     }
@@ -104,8 +114,10 @@ class actions {
      */
     public static function sample_instance(string $fingerprint): ?\stdClass {
         global $DB;
-        $id = $DB->get_field_sql('SELECT MIN(blockinstanceid) FROM {tool_le_block_sorteur_idx} WHERE fingerprint = ?',
-            [$fingerprint]);
+        $id = $DB->get_field_sql(
+            'SELECT MIN(blockinstanceid) FROM {tool_le_block_sorteur_idx} WHERE fingerprint = ?',
+            [$fingerprint]
+        );
         return $id ? ($DB->get_record('block_instances', ['id' => $id]) ?: null) : null;
     }
 
@@ -146,8 +158,16 @@ class actions {
             }
             self::set_state($changeid, 'running');
             $indexer = new indexer();
-            while ($items = $DB->get_records('tool_le_block_sorteur_item',
-                    ['changeid' => $changeid, 'state' => self::PENDING], 'id', '*', 0, self::BATCH)) {
+            while (
+                $items = $DB->get_records(
+                    'tool_le_block_sorteur_item',
+                    ['changeid' => $changeid, 'state' => self::PENDING],
+                    'id',
+                    '*',
+                    0,
+                    self::BATCH
+                )
+            ) {
                 $touched = [];
                 foreach ($items as $item) {
                     self::apply_item($change, $item);
@@ -177,8 +197,16 @@ class actions {
             }
             self::set_state($changeid, 'undoing');
             $indexer = new indexer();
-            while ($items = $DB->get_records('tool_le_block_sorteur_item',
-                    ['changeid' => $changeid, 'state' => self::DONE], 'id', '*', 0, self::BATCH)) {
+            while (
+                $items = $DB->get_records(
+                    'tool_le_block_sorteur_item',
+                    ['changeid' => $changeid, 'state' => self::DONE],
+                    'id',
+                    '*',
+                    0,
+                    self::BATCH
+                )
+            ) {
                 $touched = [];
                 foreach ($items as $item) {
                     $touched[] = self::undo_item($change, $item);

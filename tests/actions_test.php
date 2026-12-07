@@ -30,7 +30,6 @@ use tool_le_block_sorteur\local\indexer;
  * @covers     \tool_le_block_sorteur\local\snapshot
  */
 final class actions_test extends \advanced_testcase {
-
     /** @var \tool_le_block_sorteur_generator */
     private $gen;
 
@@ -98,8 +97,11 @@ final class actions_test extends \advanced_testcase {
         $restored = reset($restored);
         $this->assertSame($fp, $this->fp($restored->id), 'Same settings and files');
         $this->assertEquals(3, $restored->defaultweight);
-        $this->assertEquals(0, $DB->get_field('block_positions', 'visible', ['blockinstanceid' => $restored->id]),
-            'Still hidden on its page');
+        $this->assertEquals(
+            0,
+            $DB->get_field('block_positions', 'visible', ['blockinstanceid' => $restored->id]),
+            'Still hidden on its page'
+        );
         $this->assertEquals(2, $DB->count_records('tool_le_block_sorteur_idx', ['fingerprint' => $fp]));
         $this->assertEquals('undone', $DB->get_field('tool_le_block_sorteur_chg', 'state', ['id' => $changeid]));
     }
@@ -111,16 +113,23 @@ final class actions_test extends \advanced_testcase {
         $b = $this->block($c1, '<p>x</p>');
         (new indexer())->build();
         $fp = $this->fp($a->id);
-        $DB->set_field('block_instances', 'configdata', base64_encode(serialize((object) ['text' => 'changed'])),
-            ['id' => $b->id]);
+        $DB->set_field(
+            'block_instances',
+            'configdata',
+            base64_encode(serialize((object) ['text' => 'changed'])),
+            ['id' => $b->id]
+        );
         $changeid = actions::create_delete(['fingerprints' => [$fp]], 'test');
         actions::run($changeid);
         $this->assertTrue($DB->record_exists('block_instances', ['id' => $b->id]));
         $counts = actions::counts($changeid);
         $this->assertEquals(1, $counts[actions::DONE]);
         $this->assertEquals(1, $counts[actions::SKIPPED]);
-        $this->assertEquals('reason_changed', $DB->get_field('tool_le_block_sorteur_item', 'reason',
-            ['changeid' => $changeid, 'blockinstanceid' => $b->id]));
+        $this->assertEquals('reason_changed', $DB->get_field(
+            'tool_le_block_sorteur_item',
+            'reason',
+            ['changeid' => $changeid, 'blockinstanceid' => $b->id]
+        ));
     }
 
     public function test_delete_whole_type_by_filter(): void {
@@ -182,8 +191,11 @@ final class actions_test extends \advanced_testcase {
         $this->assertSame($this->fp($target->id), $this->fp($a->id), 'Now the same block as the target');
         $this->assertSame($this->fp($target->id), $this->fp($b->id));
         $this->assertNotSame($this->fp($target->id), $this->fp($other->id), 'Other blocks untouched');
-        $this->assertEquals(3, $DB->count_records('tool_le_block_sorteur_idx', ['fingerprint' => $this->fp($target->id)]),
-            'Rows merge');
+        $this->assertEquals(
+            3,
+            $DB->count_records('tool_le_block_sorteur_idx', ['fingerprint' => $this->fp($target->id)]),
+            'Rows merge'
+        );
 
         actions::undo($changeid);
         $this->assertSame($fp, $this->fp($a->id));
@@ -207,11 +219,12 @@ final class actions_test extends \advanced_testcase {
         $changeid = actions::create_delete(['fingerprints' => [$this->fp($a->id)]], 'test');
         actions::run($changeid);
         $system = \context_system::instance();
-        $this->assertNotEmpty(get_file_storage()->get_area_files($system->id, 'tool_le_block_sorteur', 'snapshot', false, 'id', false));
+        $fs = get_file_storage();
+        $this->assertNotEmpty($fs->get_area_files($system->id, 'tool_le_block_sorteur', 'snapshot', false, 'id', false));
         $DB->set_field('tool_le_block_sorteur_chg', 'timecreated', time() - 31 * DAYSECS, ['id' => $changeid]);
         $this->expectOutputRegex('/Removed 1/');
         (new task\cleanup())->execute();
         $this->assertFalse($DB->record_exists('tool_le_block_sorteur_chg', ['id' => $changeid]));
-        $this->assertEmpty(get_file_storage()->get_area_files($system->id, 'tool_le_block_sorteur', 'snapshot', false, 'id', false));
+        $this->assertEmpty($fs->get_area_files($system->id, 'tool_le_block_sorteur', 'snapshot', false, 'id', false));
     }
 }

@@ -33,10 +33,9 @@ use core_privacy\local\request\writer;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class provider implements
-        \core_privacy\local\metadata\provider,
-        \core_privacy\local\request\core_userlist_provider,
-        \core_privacy\local\request\plugin\provider {
-
+    \core_privacy\local\metadata\provider,
+    \core_privacy\local\request\core_userlist_provider,
+    \core_privacy\local\request\plugin\provider {
     /**
      * Metadata.
      *
@@ -59,10 +58,12 @@ class provider implements
      */
     public static function get_contexts_for_userid(int $userid): contextlist {
         $contextlist = new contextlist();
-        $contextlist->add_from_sql("SELECT ctx.id FROM {context} ctx
+        $contextlist->add_from_sql(
+            "SELECT ctx.id FROM {context} ctx
                                      WHERE ctx.contextlevel = :level
                                        AND EXISTS (SELECT 1 FROM {tool_le_block_sorteur_chg} c WHERE c.userid = :userid)",
-            ['level' => CONTEXT_SYSTEM, 'userid' => $userid]);
+            ['level' => CONTEXT_SYSTEM, 'userid' => $userid]
+        );
         return $contextlist;
     }
 
@@ -89,11 +90,17 @@ class provider implements
             if ($context->contextlevel !== CONTEXT_SYSTEM) {
                 continue;
             }
-            $changes = $DB->get_records('tool_le_block_sorteur_chg', ['userid' => $contextlist->get_user()->id], 'id',
-                'id, action, description, total, timecreated');
+            $changes = $DB->get_records(
+                'tool_le_block_sorteur_chg',
+                ['userid' => $contextlist->get_user()->id],
+                'id',
+                'id, action, description, total, timecreated'
+            );
             if ($changes) {
                 writer::with_context($context)->export_data(
-                    [get_string('pluginname', 'tool_le_block_sorteur')], (object) ['changes' => array_values($changes)]);
+                    [get_string('pluginname', 'tool_le_block_sorteur')],
+                    (object) ['changes' => array_values($changes)]
+                );
             }
         }
     }

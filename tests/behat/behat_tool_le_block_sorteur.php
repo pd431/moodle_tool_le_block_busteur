@@ -34,11 +34,10 @@ require_once(__DIR__ . '/../../../../../lib/behat/behat_base.php');
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class behat_tool_le_block_sorteur extends behat_base {
-
     /**
      * Build the block list now, as the nightly task does.
      *
-     * @Given /^the block list is up to date$/
+     * @Given the block list is up to date
      */
     public function the_block_list_is_up_to_date(): void {
         (new \tool_le_block_sorteur\local\indexer())->build(true);
@@ -47,7 +46,7 @@ class behat_tool_le_block_sorteur extends behat_base {
     /**
      * Change a Text block's text directly, without rebuilding the list.
      *
-     * @Given /^the "(?P<title_string>(?:[^"]|\\")*)" html block in course "(?P<course_string>(?:[^"]|\\")*)" text is changed to "(?P<text_string>(?:[^"]|\\")*)"$/
+     * @Given the :title html block in course :shortname text is changed to :text
      * @param string $title
      * @param string $shortname
      * @param string $text
@@ -70,7 +69,7 @@ class behat_tool_le_block_sorteur extends behat_base {
     /**
      * Many copies of a block type, one per new course, without going through the UI.
      *
-     * @Given /^(?P<count_number>\d+) "(?P<blockname_string>(?:[^"]|\\")*)" blocks exist across new courses$/
+     * @Given :count :blockname blocks exist across new courses
      * @param int $count
      * @param string $blockname
      */
@@ -86,7 +85,7 @@ class behat_tool_le_block_sorteur extends behat_base {
     /**
      * Click with Shift held, as a person extending a selection.
      *
-     * @When /^I shift-click on "(?P<element_string>(?:[^"]|\\")*)" "(?P<selector_string>[^"]*)" in the "(?P<container_string>(?:[^"]|\\")*)" "(?P<containerselector_string>[^"]*)"$/
+     * @When I shift-click on :element :selector in the :container :containerselector
      * @param string $element
      * @param string $selector
      * @param string $container
@@ -99,7 +98,7 @@ class behat_tool_le_block_sorteur extends behat_base {
     /**
      * Click with Ctrl held, as a person adding one row to a selection.
      *
-     * @When /^I ctrl-click on "(?P<element_string>(?:[^"]|\\")*)" "(?P<selector_string>[^"]*)" in the "(?P<container_string>(?:[^"]|\\")*)" "(?P<containerselector_string>[^"]*)"$/
+     * @When I ctrl-click on :element :selector in the :container :containerselector
      * @param string $element
      * @param string $selector
      * @param string $container
@@ -118,8 +117,13 @@ class behat_tool_le_block_sorteur extends behat_base {
      * @param string $container
      * @param string $containerselector
      */
-    private function click_with_key(string $key, string $element, string $selector, string $container,
-            string $containerselector): void {
+    private function click_with_key(
+        string $key,
+        string $element,
+        string $selector,
+        string $container,
+        string $containerselector
+    ): void {
         $this->require_javascript();
         $node = $this->get_node_in_container($selector, $element, $containerselector, $container);
         $xpath = json_encode($node->getXpath());

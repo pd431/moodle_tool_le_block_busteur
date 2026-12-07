@@ -28,7 +28,6 @@ use tool_le_block_sorteur\local\actions;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class process_change extends \core\task\adhoc_task {
-
     /**
      * Run the change or its undo.
      */

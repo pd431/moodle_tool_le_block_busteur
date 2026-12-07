@@ -30,7 +30,6 @@ use tool_le_block_sorteur\local\repository;
  * @covers     \tool_le_block_sorteur\local\scope
  */
 final class indexer_test extends \advanced_testcase {
-
     /** @var \tool_le_block_sorteur_generator */
     private $gen;
 
@@ -117,10 +116,16 @@ final class indexer_test extends \advanced_testcase {
         $this->getDataGenerator()->create_course(['category' => $cat->id]);
         $this->getDataGenerator()->create_course(['category' => $sub->id]);
         $this->getDataGenerator()->create_course();
-        $this->block(\context_coursecat::instance($cat->id), '<p>Closed</p>',
-            ['showinsubcontexts' => 1, 'pagetypepattern' => 'course-view-*']);
-        $this->block(\context_coursecat::instance($cat->id), '<p>Category page only</p>',
-            ['showinsubcontexts' => 1, 'pagetypepattern' => 'course-index-category']);
+        $this->block(
+            \context_coursecat::instance($cat->id),
+            '<p>Closed</p>',
+            ['showinsubcontexts' => 1, 'pagetypepattern' => 'course-view-*']
+        );
+        $this->block(
+            \context_coursecat::instance($cat->id),
+            '<p>Category page only</p>',
+            ['showinsubcontexts' => 1, 'pagetypepattern' => 'course-index-category']
+        );
         (new indexer())->build();
 
         $row = $this->row_for('<p>Closed</p>');

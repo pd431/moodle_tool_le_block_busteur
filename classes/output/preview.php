@@ -29,9 +29,8 @@ use tool_le_block_sorteur\local\fingerprint;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class preview {
-
     /** Text longer than this (characters, tags removed) gets a Show more button. */
-    const LONG = 300;
+    public const LONG = 300;
 
     /**
      * Preview of one block instance.
@@ -55,8 +54,11 @@ class preview {
         }
         if ($instance->blockname === 'html' && isset($config->text) && $context) {
             $text = file_rewrite_pluginfile_urls($config->text, 'pluginfile.php', $context->id, 'block_html', 'content', null);
-            $result['html'] = format_text($text, $config->format ?? FORMAT_HTML,
-                ['context' => $context, 'noclean' => false, 'overflowdiv' => false, 'filter' => false]);
+            $result['html'] = format_text(
+                $text,
+                $config->format ?? FORMAT_HTML,
+                ['context' => $context, 'noclean' => false, 'overflowdiv' => false, 'filter' => false]
+            );
             $plain = trim(html_to_text($result['html'], 0, false));
             $result['long'] = \core_text::strlen($plain) > self::LONG || substr_count($result['html'], '<img') > 0;
         }

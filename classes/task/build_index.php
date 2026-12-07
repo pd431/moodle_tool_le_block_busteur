@@ -24,7 +24,6 @@ namespace tool_le_block_sorteur\task;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class build_index extends \core\task\scheduled_task {
-
     /**
      * Name.
      *

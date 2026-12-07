@@ -27,7 +27,6 @@ use tool_le_block_sorteur\local\fingerprint;
  * @covers     \tool_le_block_sorteur\local\fingerprint
  */
 final class fingerprint_test extends \advanced_testcase {
-
     /**
      * Encode settings as core does.
      *
@@ -61,8 +60,10 @@ final class fingerprint_test extends \advanced_testcase {
     }
 
     public function test_no_settings_and_empty_settings_match(): void {
-        $this->assertSame(fingerprint::compute('news_items', null, []),
-            fingerprint::compute('news_items', base64_encode(serialize(new \stdClass())), []));
+        $this->assertSame(
+            fingerprint::compute('news_items', null, []),
+            fingerprint::compute('news_items', base64_encode(serialize(new \stdClass())), [])
+        );
         $this->assertSame(fingerprint::compute('news_items', null, []), fingerprint::compute('news_items', '', []));
     }
 

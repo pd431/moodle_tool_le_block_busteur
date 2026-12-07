@@ -95,4 +95,5 @@ $string['task_cleanup'] = 'Remove block changes older than 30 days';
 $string['undo'] = 'Undo';
 $string['undonote'] = 'A copy of each block is kept for 30 days and can be put back from Recent block changes.';
 $string['undoqueued'] = 'Undoing in the background.';
+$string['wholesite'] = 'This removes every block on the site that is not on a personal Dashboard.';
 $string['wholetype'] = 'This removes every {$a} block on the site.';

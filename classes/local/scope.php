@@ -30,7 +30,6 @@ namespace tool_le_block_sorteur\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class scope {
-
     /** @var array path => course count, per request */
     private array $coursesunder = [];
 

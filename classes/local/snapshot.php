@@ -28,9 +28,8 @@ namespace tool_le_block_sorteur\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class snapshot {
-
     /** Component of the plugin's own file areas. */
-    const COMPONENT = 'tool_le_block_sorteur';
+    public const COMPONENT = 'tool_le_block_sorteur';
 
     /**
      * Copy a block onto its change item, before changing it.
@@ -65,8 +64,12 @@ class snapshot {
         }
         $fs = get_file_storage();
         $system = \context_system::instance();
-        $records = $DB->get_records_select('files', 'contextid = :contextid AND component = :component AND filename <> :dot',
-            ['contextid' => $context->id, 'component' => 'block_' . $instance->blockname, 'dot' => '.'], 'id');
+        $records = $DB->get_records_select(
+            'files',
+            'contextid = :contextid AND component = :component AND filename <> :dot',
+            ['contextid' => $context->id, 'component' => 'block_' . $instance->blockname, 'dot' => '.'],
+            'id'
+        );
         foreach ($records as $record) {
             $file = $fs->get_file_instance($record);
             $fs->create_file_from_storedfile([

@@ -13,6 +13,7 @@
 //
 // You should have received a copy of the GNU General Public License
 // along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+
 namespace tool_le_block_sorteur\local;
 
 /**
@@ -28,7 +29,6 @@ namespace tool_le_block_sorteur\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class fingerprint {
-
     /**
      * Decode a block_instances.configdata value.
      *
@@ -97,8 +97,13 @@ class fingerprint {
         foreach (array_chunk($contextids, 1000) as $chunk) {
             [$insql, $params] = $DB->get_in_or_equal($chunk, SQL_PARAMS_NAMED);
             $params['dot'] = '.';
-            $rs = $DB->get_recordset_select('files', "contextid $insql AND filename <> :dot",
-                $params, '', 'id, contextid, component, filearea, itemid, filepath, filename, contenthash');
+            $rs = $DB->get_recordset_select(
+                'files',
+                "contextid $insql AND filename <> :dot",
+                $params,
+                '',
+                'id, contextid, component, filearea, itemid, filepath, filename, contenthash'
+            );
             foreach ($rs as $file) {
                 if (strpos($file->component, 'block_') !== 0) {
                     continue;

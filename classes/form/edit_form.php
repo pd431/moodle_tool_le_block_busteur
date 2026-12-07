@@ -28,7 +28,6 @@ require_once($CFG->libdir . '/formslib.php');
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class edit_form extends \moodleform {
-
     /**
      * Fields.
      */
@@ -39,8 +38,13 @@ class edit_form extends \moodleform {
         $mform->addElement('static', 'scope', '', $this->_customdata['scope']);
         $mform->addElement('text', 'title', get_string('configtitle', 'block_html'));
         $mform->setType('title', PARAM_TEXT);
-        $mform->addElement('editor', 'text', get_string('configcontent', 'block_html'), null,
-            \tool_le_block_sorteur\local\actions::editor_options());
+        $mform->addElement(
+            'editor',
+            'text',
+            get_string('configcontent', 'block_html'),
+            null,
+            \tool_le_block_sorteur\local\actions::editor_options()
+        );
         $mform->setType('text', PARAM_RAW); // Cleaned on output, as block_html does.
         $this->add_action_buttons(true, get_string('savechanges'));
     }

@@ -24,7 +24,6 @@ namespace tool_le_block_sorteur\task;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class rebuild_index extends \core\task\adhoc_task {
-
     /**
      * Rebuild every row.
      */

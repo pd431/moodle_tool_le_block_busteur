@@ -68,10 +68,15 @@ foreach ($repository->page($blockname, $sort, $asc, $page, $perpage) as $group) 
         'courses' => (int) $group->courses,
         'canedit' => $group->blockname === 'html' && $instance,
         'editurl' => (new moodle_url('/admin/tool/le_block_sorteur/edit.php', ['fp' => $group->fingerprint]))->out(false),
-        'deleteurl' => (new moodle_url('/admin/tool/le_block_sorteur/confirm.php',
-            ['fingerprints[]' => $group->fingerprint]))->out(false),
-        'label' => get_string('selectrow', 'tool_le_block_sorteur',
-            $preview['title'] !== '' ? $preview['title'] : repository::type_name($group->blockname)),
+        'deleteurl' => (new moodle_url(
+            '/admin/tool/le_block_sorteur/confirm.php',
+            ['fingerprints[]' => $group->fingerprint]
+        ))->out(false),
+        'label' => get_string(
+            'selectrow',
+            'tool_le_block_sorteur',
+            $preview['title'] !== '' ? $preview['title'] : repository::type_name($group->blockname)
+        ),
     ];
 }
 

@@ -27,9 +27,8 @@ namespace tool_le_block_sorteur\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class indexer {
-
     /** Instances read per batch. */
-    const BATCH = 2000;
+    public const BATCH = 2000;
 
     /** @var scope */
     private scope $scope;
@@ -58,8 +57,12 @@ class indexer {
         $written = 0;
         $lastid = 0;
         while (true) {
-            $rows = $DB->get_records_sql(scope::instances_sql('bi.id > :lastid') . ' ORDER BY bi.id',
-                ['lastid' => $lastid], 0, self::BATCH);
+            $rows = $DB->get_records_sql(
+                scope::instances_sql('bi.id > :lastid') . ' ORDER BY bi.id',
+                ['lastid' => $lastid],
+                0,
+                self::BATCH
+            );
             if (!$rows) {
                 break;
             }
@@ -110,8 +113,13 @@ class indexer {
             return 0;
         }
         [$insql, $params] = $DB->get_in_or_equal(array_keys($rows), SQL_PARAMS_NAMED);
-        $existing = $DB->get_records_select('tool_le_block_sorteur_idx', "blockinstanceid $insql", $params,
-            '', 'blockinstanceid, id, blockmodified');
+        $existing = $DB->get_records_select(
+            'tool_le_block_sorteur_idx',
+            "blockinstanceid $insql",
+            $params,
+            '',
+            'blockinstanceid, id, blockmodified'
+        );
 
         $todo = [];
         foreach ($rows as $row) {
@@ -134,8 +142,13 @@ class indexer {
         // Block contexts and their files in one query each.
         [$csql, $cparams] = $DB->get_in_or_equal(array_keys($todo), SQL_PARAMS_NAMED);
         $cparams['level'] = CONTEXT_BLOCK;
-        $contexts = $DB->get_records_select_menu('context', "contextlevel = :level AND instanceid $csql",
-            $cparams, '', 'instanceid, id');
+        $contexts = $DB->get_records_select_menu(
+            'context',
+            "contextlevel = :level AND instanceid $csql",
+            $cparams,
+            '',
+            'instanceid, id'
+        );
         $files = fingerprint::files_for_contexts(array_values($contexts));
 
         foreach ($todo as $row) {

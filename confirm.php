@@ -40,8 +40,12 @@ $listurl = new moodle_url('/admin/tool/le_block_sorteur/index.php', ['blockname'
 $selection = $allmatching ? ['blockname' => $blockname] : ['fingerprints' => $fingerprints];
 $totals = (new repository())->totals($selection);
 if ((int) $totals->copies === 0) {
-    redirect($listurl, get_string('nothingselected', 'tool_le_block_sorteur'), null,
-        \core\output\notification::NOTIFY_WARNING);
+    redirect(
+        $listurl,
+        get_string('nothingselected', 'tool_le_block_sorteur'),
+        null,
+        \core\output\notification::NOTIFY_WARNING
+    );
 }
 
 if ($confirm && confirm_sesskey()) {
@@ -59,8 +63,10 @@ if ($confirm && confirm_sesskey()) {
 $wholetypes = [];
 if ($fingerprints && !$allmatching) {
     [$insql, $params] = $DB->get_in_or_equal($fingerprints, SQL_PARAMS_NAMED);
-    $names = $DB->get_fieldset_sql("SELECT DISTINCT blockname FROM {tool_le_block_sorteur_idx} WHERE fingerprint $insql",
-        $params);
+    $names = $DB->get_fieldset_sql(
+        "SELECT DISTINCT blockname FROM {tool_le_block_sorteur_idx} WHERE fingerprint $insql",
+        $params
+    );
     foreach ($names as $name) {
         $others = $DB->count_records_sql("SELECT COUNT(1) FROM {tool_le_block_sorteur_idx}
                                           WHERE blockname = :name AND NOT fingerprint $insql", $params + ['name' => $name]);
@@ -69,7 +75,7 @@ if ($fingerprints && !$allmatching) {
         }
     }
 } else if ($allmatching) {
-    $wholetypes = $blockname === '' ? [get_string('alltypes', 'tool_le_block_sorteur')] : [repository::type_name($blockname)];
+    $wholetypes = $blockname === '' ? [] : [repository::type_name($blockname)];
 }
 
 $courses = array_values(array_map(fn($name) => ['name' => format_string($name)], $totals->courselist));
@@ -83,7 +89,8 @@ if (!$allmatching) {
 $a = (object) ['copies' => (int) $totals->copies, 'courses' => (int) $totals->courses];
 $context = [
     'question' => get_string('confirmdelete', 'tool_le_block_sorteur', $a),
-    'wholetypes' => array_map(fn($t) => ['message' => get_string('wholetype', 'tool_le_block_sorteur', $t)], $wholetypes),
+    'wholetypes' => $allmatching && $blockname === '' ? [['message' => get_string('wholesite', 'tool_le_block_sorteur')]] :
+        array_map(fn($t) => ['message' => get_string('wholetype', 'tool_le_block_sorteur', $t)], $wholetypes),
     'courses' => $courses,
     'more' => max(0, (int) $totals->direct - count($courses)),
     'undonote' => get_string('undonote', 'tool_le_block_sorteur'),

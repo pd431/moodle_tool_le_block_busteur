@@ -24,9 +24,8 @@ namespace tool_le_block_sorteur\local;
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 class repository {
-
     /** Sort keys the list accepts, and the SQL they sort by. */
-    const SORTS = [
+    public const SORTS = [
         'copies' => 'copies',
         'viacategory' => 'viacategory',
         'courses' => 'courses',
@@ -87,7 +86,9 @@ class repository {
         global $DB;
         [$where, $params] = self::filter_sql($blockname);
         return (int) $DB->count_records_sql(
-            "SELECT COUNT(DISTINCT i.fingerprint) FROM {tool_le_block_sorteur_idx} i WHERE $where", $params);
+            "SELECT COUNT(DISTINCT i.fingerprint) FROM {tool_le_block_sorteur_idx} i WHERE $where",
+            $params
+        );
     }
 
     /**
@@ -147,8 +148,10 @@ class repository {
     public static function selection_sql(array $selection): array {
         global $DB;
         if (array_key_exists('fingerprints', $selection)) {
-            $fingerprints = array_values(array_filter($selection['fingerprints'],
-                fn($f) => is_string($f) && preg_match('/^[0-9a-f]{40}$/', $f)));
+            $fingerprints = array_values(array_filter(
+                $selection['fingerprints'],
+                fn($f) => is_string($f) && preg_match('/^[0-9a-f]{40}$/', $f)
+            ));
             if (!$fingerprints) {
                 return ['1 = 0', []];
             }
