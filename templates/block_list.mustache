@@ -1,0 +1,136 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template tool_le_block_sorteur/block_list
+
+    The block list: one row per distinct block, with multi-select and delete selected.
+
+    Example context (json):
+    {
+        "lastbuilt": "Monday, 7 December 2026, 2:30 AM",
+        "sesskey": "abc",
+        "rebuildurl": "#", "filterurl": "#", "confirmurl": "#",
+        "types": [{"value": "html", "label": "Text", "selected": true}],
+        "blockname": "html", "sort": "copies", "dir": "desc",
+        "hasrows": true, "total": 1,
+        "sortcols": [
+            {"url": "#", "label": "Copies", "sorted": true, "desc": true},
+            {"url": "#", "label": "Via category"},
+            {"url": "#", "label": "Courses"}
+        ],
+        "rows": [{"fingerprint": "da39a3ee5e6b4b0d3255bfef95601890afd80709", "typename": "Text", "title": "Support",
+            "previewhtml": "<p>Ring x5555</p>", "long": false, "copies": 4, "viacategory": 0, "courses": 2,
+            "canedit": true, "editurl": "#", "deleteurl": "#", "label": "Select Support"}],
+        "pagingbar": ""
+    }
+}}
+<div class="tool-le-block-sorteur">
+    <div class="d-flex flex-wrap align-items-center mb-3">
+        <p class="mb-0 mr-3 me-3">
+            {{#lastbuilt}}{{#str}} lastbuilt, tool_le_block_sorteur, {{lastbuilt}} {{/str}}{{/lastbuilt}}
+            {{^lastbuilt}}{{#str}} neverbuilt, tool_le_block_sorteur {{/str}}{{/lastbuilt}}
+        </p>
+        <form method="post" action="{{rebuildurl}}" class="mb-0">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <input type="hidden" name="rebuild" value="1">
+            <button type="submit" class="btn btn-secondary">{{#str}} rebuildnow, tool_le_block_sorteur {{/str}}</button>
+        </form>
+    </div>
+
+    <form method="get" action="{{filterurl}}" class="form-inline d-flex flex-wrap align-items-center mb-3">
+        <label for="tool-le-block-sorteur-type" class="mr-2 me-2 mb-0">{{#str}} blocktype, tool_le_block_sorteur {{/str}}</label>
+        <select id="tool-le-block-sorteur-type" name="blockname" class="custom-select form-select w-auto mr-2 me-2">
+            <option value="">{{#str}} alltypes, tool_le_block_sorteur {{/str}}</option>
+            {{#types}}
+            <option value="{{value}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+            {{/types}}
+        </select>
+        <input type="hidden" name="sort" value="{{sort}}">
+        <input type="hidden" name="dir" value="{{dir}}">
+        <button type="submit" class="btn btn-secondary">{{#str}} filter, tool_le_block_sorteur {{/str}}</button>
+    </form>
+
+    <form method="post" action="{{confirmurl}}" id="tool-le-block-sorteur-form">
+        <input type="hidden" name="allmatching" value="0" data-region="allmatching">
+        <input type="hidden" name="blockname" value="{{blockname}}">
+        <div class="tool-le-block-sorteur-bar d-flex flex-wrap align-items-center mb-2 p-2" data-region="bar" aria-live="polite">
+            <span class="mr-3 me-3" data-region="count">{{#str}} selectednone, tool_le_block_sorteur {{/str}}</span>
+            <button type="button" class="btn btn-link p-0 mr-3 me-3 d-none" data-action="select-all-matching">
+                {{#str}} selectallmatching, tool_le_block_sorteur, {{total}} {{/str}}
+            </button>
+            <button type="submit" class="btn btn-danger" data-action="delete-selected">
+                {{#str}} deleteselected, tool_le_block_sorteur {{/str}}
+            </button>
+        </div>
+
+        {{#hasrows}}
+        <table class="table table-sm generaltable" id="blocks">
+            <caption class="sr-only visually-hidden">{{#str}} blockstable, tool_le_block_sorteur {{/str}}</caption>
+            <thead>
+                <tr>
+                    <th scope="col" class="tool-le-block-sorteur-select">
+                        <input type="checkbox" data-action="select-page" id="tool-le-block-sorteur-selectall"
+                            title="{{#str}} selectpage, tool_le_block_sorteur {{/str}}">
+                        <label for="tool-le-block-sorteur-selectall" class="sr-only visually-hidden">{{#str}} selectpage, tool_le_block_sorteur {{/str}}</label>
+                    </th>
+                    <th scope="col">{{#str}} col_type, tool_le_block_sorteur {{/str}}</th>
+                    <th scope="col">{{#str}} col_preview, tool_le_block_sorteur {{/str}}</th>
+                    {{#sortcols}}
+                    <th scope="col" class="text-right text-end" {{#sorted}}aria-sort="{{#asc}}ascending{{/asc}}{{#desc}}descending{{/desc}}"{{/sorted}}>
+                        <a href="{{url}}">{{label}}</a>{{#asc}} &uarr;{{/asc}}{{#desc}} &darr;{{/desc}}
+                    </th>
+                    {{/sortcols}}
+                    <th scope="col"><span class="sr-only visually-hidden">{{#str}} col_actions, tool_le_block_sorteur {{/str}}</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                {{#rows}}
+                <tr data-region="row" data-copies="{{copies}}" data-courses="{{courses}}">
+                    <td class="tool-le-block-sorteur-select">
+                        <input type="checkbox" name="fingerprints[]" value="{{fingerprint}}" id="tool-le-block-sorteur-{{fingerprint}}"
+                            data-action="select-row">
+                        <label for="tool-le-block-sorteur-{{fingerprint}}" class="sr-only visually-hidden">{{label}}</label>
+                    </td>
+                    <td>{{typename}}</td>
+                    <td>
+                        {{#title}}<div class="font-weight-bold fw-bold">{{title}}</div>{{/title}}
+                        {{#nosettings}}<span class="text-muted">{{#str}} nosettings, tool_le_block_sorteur {{/str}}</span>{{/nosettings}}
+                        {{#previewhtml}}
+                        <div class="tool-le-block-sorteur-preview {{#long}}is-collapsed{{/long}}" data-region="preview">{{{previewhtml}}}</div>
+                        {{#long}}
+                        <button type="button" class="btn btn-link btn-sm p-0" data-action="toggle-preview" aria-expanded="false">{{#str}} showmore, tool_le_block_sorteur {{/str}}</button>
+                        {{/long}}
+                        {{/previewhtml}}
+                    </td>
+                    <td class="text-right text-end">{{copies}}</td>
+                    <td class="text-right text-end">{{viacategory}}</td>
+                    <td class="text-right text-end">{{courses}}</td>
+                    <td class="text-nowrap">
+                        {{#canedit}}<a href="{{editurl}}" class="btn btn-sm btn-secondary mr-1 me-1">{{#str}} edit {{/str}}</a>{{/canedit}}
+                        <a href="{{deleteurl}}" class="btn btn-sm btn-outline-danger">{{#str}} delete {{/str}}</a>
+                    </td>
+                </tr>
+                {{/rows}}
+            </tbody>
+        </table>
+        {{/hasrows}}
+        {{^hasrows}}
+        <p>{{#str}} norows, tool_le_block_sorteur {{/str}}</p>
+        {{/hasrows}}
+    </form>
+    {{{pagingbar}}}
+</div>

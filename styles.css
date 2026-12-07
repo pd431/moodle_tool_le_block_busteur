@@ -1,0 +1,26 @@
+.tool-le-block-sorteur .tool-le-block-sorteur-preview {
+    max-width: 40rem;
+    overflow-wrap: anywhere;
+}
+
+.tool-le-block-sorteur .tool-le-block-sorteur-preview.is-collapsed {
+    max-height: 200px;
+    overflow: hidden;
+}
+
+.tool-le-block-sorteur .tool-le-block-sorteur-preview img {
+    max-width: 100%;
+    height: auto;
+}
+
+.tool-le-block-sorteur .tool-le-block-sorteur-select {
+    width: 2.5rem;
+}
+
+.tool-le-block-sorteur .tool-le-block-sorteur-bar {
+    position: sticky;
+    top: 60px;
+    z-index: 2;
+    background-color: var(--bs-light, var(--light, #f8f9fa));
+    border: 1px solid var(--bs-border-color, #dee2e6);
+}
