@@ -28,7 +28,7 @@ extra space makes a new row.
 
 ## Requirements
 
-- Moodle 4.5 LTS to 5.3. One codebase; CI runs 4.5 and 5.3 on PostgreSQL and MariaDB.
+- Moodle 4.5 LTS to 5.3. One codebase; CI runs 4.5 and 5.3 on MySQL and MariaDB.
 - Cron must run: the list is rebuilt nightly (02:30) by a scheduled task, or on demand with **Rebuild now**.
 - Capability `tool/le_block_busteur:manage` (system context). No role has it by default: site admins only until
   granted.
