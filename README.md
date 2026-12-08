@@ -51,3 +51,8 @@ Site administration > Notifications, then press **Rebuild now** on the Block lis
 
 - `ARCHITECTURE.md`: which file owns which rule, and the test that guards it.
 - `DECISIONS.md`: the reasons behind the rules, cited in code comments as D1, D2...
+
+## Releases
+
+Each build merged to `main` is tagged `v<release>` from `version.php` (e.g. `v1.0.0-beta1`) once CI passes on it
+(`.github/workflows/tag.yml`). Tags never move: a new build needs a new release in `version.php`.
