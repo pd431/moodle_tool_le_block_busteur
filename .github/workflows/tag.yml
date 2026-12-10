@@ -1,5 +1,6 @@
-# Tags each build on main as v<release>, e.g. v1.0.0-beta1, from version.php, once CI has passed on it.
-# Never moves an existing tag. Run it by hand with a commit SHA to backfill an older build.
+# Tags a build on main as v<release>, e.g. v1.0.0-beta1, from version.php, once CI on that commit is green.
+# A red CI run tags nothing. Never moves an existing tag, so a push to main without a version bump tags nothing.
+# Run it by hand with a commit SHA to backfill an older build.
 name: Tag build
 
 on:
@@ -18,10 +19,13 @@ permissions:
 
 jobs:
   tag:
-    # Only a green CI run of a push to main tags; a red one leaves the build untagged.
+    # A green CI run on main, started by a push or by hand; never a pull request's run.
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository &&
+       contains(fromJSON('["push", "workflow_dispatch"]'), github.event.workflow_run.event))
     runs-on: ubuntu-24.04
     steps:
       - name: Check out repository code
